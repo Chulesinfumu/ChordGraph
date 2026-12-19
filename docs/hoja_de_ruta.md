@@ -6,19 +6,19 @@ Esta es la secuencia oficial de trabajo de ChordGraph. Los números de issue de 
 
 | Orden | Issue | Tarea | Responsable | ¿Se puede hacer en paralelo? |
 |---|---|---|---|---|
-| 1 | [#3](../issues/3) | Contrato de entrada y API pública del grafo | Manuel y Noemí | No: es la base común |
-| 2A | [#1](../issues/1) | Grafo dirigido, API C++ y cargador | Manuel | Sí, tras #3 |
-| 2B | [#4](../issues/4) | Muestra del corpus y normalización mínima | Noemí | Sí, tras #3 |
-| 2C | [#13](../issues/13) | Inspección y metadatos básicos | Manuel | Sí, tras #3; en paralelo con #4 |
-| 3A | [#2](../issues/2) | BFS en C++ | Manuel | Sí, tras publicar la API de #1 |
-| 3B | [#5](../issues/5) | Consulta de sucesores en C++ | Noemí | Sí, tras publicar la API de #1 |
-| 3C | [#6](../issues/6) | Búsqueda de progresiones reales en C++ | Noemí | Sí, con secuencias sintéticas y API de #3/#1 |
-| 3D | [#7](../issues/7) | Dijkstra probabilístico en C++ | Noemí | Sí, tras publicar la API de #1 |
-| 3E | [#8](../issues/8) | Comparación de canciones y Jaccard en C++ | Manuel | Sí, con canciones sintéticas |
-| 4 | [#10](../issues/10) | Integración C++ y pruebas de extremo a extremo | Manuel (integración); cada autor mantiene su módulo | Después de los módulos |
-| 5 | [#9](../issues/9) | Comandos de ejecución y visualización auxiliar | Manuel | Después de estabilizar la ejecución |
-| 6 | [#11](../issues/11) | Experimentos y análisis de resultados | Manuel y Noemí, con partes diferenciadas | Después de #10 y #9 |
-| 7 | [#12](../issues/12) | Documentación final y memoria | Manuel y Noemí, con partes diferenciadas | Se prepara durante el proyecto y se cierra al final |
+| 1 | [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de entrada y API pública del grafo | Manuel y Noemí | No: es la base común |
+| 2A | [#1](https://github.com/Chulesinfumu/ChordGraph/issues/1) | Grafo dirigido, API C++ y cargador | Manuel | Sí, tras #3 |
+| 2B | [#4](https://github.com/Chulesinfumu/ChordGraph/issues/4) | Muestra del corpus y normalización mínima | Noemí | Sí, tras #3 |
+| 2C | [#13](https://github.com/Chulesinfumu/ChordGraph/issues/13) | Inspección y metadatos básicos | Manuel | Sí, tras #3; en paralelo con #4 |
+| 3A | [#2](https://github.com/Chulesinfumu/ChordGraph/issues/2) | BFS en C++ | Manuel | Sí, tras publicar la API de #1 |
+| 3B | [#5](https://github.com/Chulesinfumu/ChordGraph/issues/5) | Consulta de sucesores en C++ | Noemí | Sí, tras publicar la API de #1 |
+| 3C | [#6](https://github.com/Chulesinfumu/ChordGraph/issues/6) | Búsqueda de progresiones reales en C++ | Noemí | Sí, con secuencias sintéticas y API de #3/#1 |
+| 3D | [#7](https://github.com/Chulesinfumu/ChordGraph/issues/7) | Dijkstra probabilístico en C++ | Noemí | Sí, tras publicar la API de #1 |
+| 3E | [#8](https://github.com/Chulesinfumu/ChordGraph/issues/8) | Comparación de canciones y Jaccard en C++ | Manuel | Sí, con canciones sintéticas |
+| 4 | [#10](https://github.com/Chulesinfumu/ChordGraph/issues/10) | Integración C++ y pruebas de extremo a extremo | Manuel (integración); cada autor mantiene su módulo | Después de los módulos |
+| 5 | [#9](https://github.com/Chulesinfumu/ChordGraph/issues/9) | Comandos de ejecución y visualización auxiliar | Manuel | Después de estabilizar la ejecución |
+| 6 | [#11](https://github.com/Chulesinfumu/ChordGraph/issues/11) | Experimentos y análisis de resultados | Manuel y Noemí, con partes diferenciadas | Después de #10 y #9 |
+| 7 | [#12](https://github.com/Chulesinfumu/ChordGraph/issues/12) | Documentación final y memoria | Manuel y Noemí, con partes diferenciadas | Se prepara durante el proyecto y se cierra al final |
 
 ## Fase 1 — Acordar la base común
 
