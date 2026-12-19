@@ -38,28 +38,33 @@ Cada tarea tiene una persona responsable de impulsarla, pero no significa que la
 
 | Issue | Trabajo | Responsable principal |
 |---|---|---|
-| #1 | Contrato de datos y normalización de acordes | Manuel y Noemí |
-| #2 | Inspección del corpus y pipeline Python | Noemí |
-| #3 | Grafo y cargador C++ | Manuel |
-| #4 | P1: sucesores frecuentes en C++ | Noemí |
-| #5 | P2: BFS en C++ | Manuel |
-| #6 | P2: Dijkstra probabilístico en C++ | Noemí |
-| #7 | P3: búsqueda real de progresiones en C++ | Manuel |
-| #8 | P4: comparación de canciones en C++ | Noemí |
-| #9 | Scripts Python de experimentación y visualización | Manuel |
-| #10 | Integración y pruebas de extremo a extremo | Manuel y Noemí |
-| #11 | Experimentos por género, periodo y algoritmo | Manuel y Noemí |
-| #12 | Reproducibilidad, documentación y memoria | Manuel y Noemí |
+| [#1](../issues/1) | Grafo dirigido y cargador de datos en C++ | Manuel |
+| [#2](../issues/2) | P2: BFS en C++ | Manuel |
+| [#3](../issues/3) | Contrato de datos y normalización de acordes | Manuel y Noemí |
+| [#4](../issues/4) | Inspección del corpus y pipeline Python | Noemí |
+| [#5](../issues/5) | P1: sucesores frecuentes en C++ | Noemí |
+| [#6](../issues/6) | P3: búsqueda real de progresiones en C++ | Manuel |
+| [#7](../issues/7) | P2: Dijkstra probabilístico en C++ | Noemí |
+| [#8](../issues/8) | P4: comparación de canciones en C++ | Noemí |
+| [#9](../issues/9) | Scripts Python de experimentación y visualización | Manuel |
+| [#10](../issues/10) | Integración y pruebas de extremo a extremo | Ambos |
+| [#11](../issues/11) | Experimentos por género, periodo y algoritmo | Ambos |
+| [#12](../issues/12) | Reproducibilidad, documentación y memoria | Ambos |
 
 ## Dependencias y orden recomendado
 
-- **Primero:** issue #1. La normalización y el formato de intercambio condicionan el resto.
-- **En paralelo después del contrato:** #2 y #3. Noemí inspecciona y prepara los datos; Manuel desarrolla el modelo C++ y el cargador con una muestra acordada.
-- **Sobre la interfaz del grafo:** #4, #5 y #6 pueden avanzar una vez definida y probada la API básica. #7 necesita también disponer de las secuencias originales.
-- **#8** necesita identificadores y secuencias de canciones, además de las transiciones que se compararán.
+- **Primero:** issue #3. La normalización y el formato de intercambio condicionan el resto.
+- **En paralelo después del contrato:** #1 y #4. Noemí inspecciona y prepara los datos; Manuel desarrolla el modelo C++ y el cargador con una muestra acordada.
+- **Sobre la interfaz del grafo:** #2, #5 y #7 pueden avanzar una vez definida y probada la API básica. #6 necesita también disponer de las secuencias originales, y #8 necesita los identificadores y las secuencias de canciones.
 - **Después:** #9 y #10 permiten ejecutar las funciones de forma reproducible. #11 y #12 cierran la evaluación y la memoria.
 
 Las dependencias son orientativas: se pueden abrir ramas y preparar pruebas antes, pero no se integrarán decisiones incompatibles con el contrato conjunto.
+
+## Permisos y asignación en GitHub
+
+El repositorio es privado y, en este momento, GitHub no reconoce a Noemí como colaboradora. Por eso las tareas de las que es responsable están identificadas en el cuerpo de sus issues, pero todavía no pueden asignársele formalmente. Para que pueda ver el proyecto, crear ramas y recibir asignaciones, habrá que añadir su cuenta `noemitudelacanovas-sys` desde la configuración de colaboradores del repositorio. No he cambiado los permisos ni enviado una invitación.
+
+Cuando tenga acceso, conviene asignarle los issues #4, #5, #7 y #8, y añadirla como segunda responsable en #3, #10, #11 y #12.
 
 ## Revisión cruzada y equilibrio
 
