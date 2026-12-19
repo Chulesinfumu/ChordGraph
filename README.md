@@ -61,7 +61,7 @@ make test
 Los objetivos del Makefile se ampliarán a medida que se implementen los módulos. Consulta [docs/arquitectura.md](docs/arquitectura.md) y [docs/primeros_pasos.md](docs/primeros_pasos.md).
 
 ## Organización
-El trabajo se seguirá mediante [GitHub Issues](../../issues). Véanse [reparto](docs/reparto_trabajo.md), [seguimiento](docs/seguimiento.md), [problemas](docs/problemas.md) y [registro de IA](docs/uso_ia.md).
+El trabajo se seguirá mediante [GitHub Issues](https://github.com/Chulesinfumu/ChordGraph/issues). Véanse [reparto](docs/reparto_trabajo.md), [seguimiento](docs/seguimiento.md), [problemas](docs/problemas.md) y [registro de IA](docs/uso_ia.md).
 
 ## Reproducibilidad y datos
 Registrar fuente, versión, licencia, filtros, normalización, parámetros y comandos. No subir datasets completos sin comprobar licencias y tamaño.

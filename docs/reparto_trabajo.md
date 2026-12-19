@@ -38,18 +38,18 @@ Cada tarea tiene una persona responsable de impulsarla, pero no significa que la
 
 | Issue | Trabajo | Responsable principal |
 |---|---|---|
-| [#1](../issues/1) | Grafo dirigido y cargador de datos en C++ | Manuel |
-| [#2](../issues/2) | P2: BFS en C++ | Manuel |
-| [#3](../issues/3) | Contrato de datos y normalización de acordes | Manuel y Noemí |
-| [#4](../issues/4) | Inspección del corpus y pipeline Python | Noemí |
-| [#5](../issues/5) | P1: sucesores frecuentes en C++ | Noemí |
-| [#6](../issues/6) | P3: búsqueda real de progresiones en C++ | Manuel |
-| [#7](../issues/7) | P2: Dijkstra probabilístico en C++ | Noemí |
-| [#8](../issues/8) | P4: comparación de canciones en C++ | Noemí |
-| [#9](../issues/9) | Scripts Python de experimentación y visualización | Manuel |
-| [#10](../issues/10) | Integración y pruebas de extremo a extremo | Ambos |
-| [#11](../issues/11) | Experimentos por género, periodo y algoritmo | Ambos |
-| [#12](../issues/12) | Reproducibilidad, documentación y memoria | Ambos |
+| [#1](https://github.com/Chulesinfumu/ChordGraph/issues/1) | Grafo dirigido y cargador de datos en C++ | Manuel |
+| [#2](https://github.com/Chulesinfumu/ChordGraph/issues/2) | P2: BFS en C++ | Manuel |
+| [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de datos y normalización de acordes | Manuel y Noemí |
+| [#4](https://github.com/Chulesinfumu/ChordGraph/issues/4) | Inspección del corpus y pipeline Python | Noemí |
+| [#5](https://github.com/Chulesinfumu/ChordGraph/issues/5) | P1: sucesores frecuentes en C++ | Noemí |
+| [#6](https://github.com/Chulesinfumu/ChordGraph/issues/6) | P3: búsqueda real de progresiones en C++ | Manuel |
+| [#7](https://github.com/Chulesinfumu/ChordGraph/issues/7) | P2: Dijkstra probabilístico en C++ | Noemí |
+| [#8](https://github.com/Chulesinfumu/ChordGraph/issues/8) | P4: comparación de canciones en C++ | Noemí |
+| [#9](https://github.com/Chulesinfumu/ChordGraph/issues/9) | Scripts Python de experimentación y visualización | Manuel |
+| [#10](https://github.com/Chulesinfumu/ChordGraph/issues/10) | Integración y pruebas de extremo a extremo | Ambos |
+| [#11](https://github.com/Chulesinfumu/ChordGraph/issues/11) | Experimentos por género, periodo y algoritmo | Ambos |
+| [#12](https://github.com/Chulesinfumu/ChordGraph/issues/12) | Reproducibilidad, documentación y memoria | Ambos |
 
 ## Dependencias y orden recomendado
 
