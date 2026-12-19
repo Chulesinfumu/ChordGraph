@@ -11,6 +11,16 @@ La selección final del corpus se hará tras inspeccionar estructura, cobertura,
 
 Estas candidatas no están todavía validadas ni seleccionadas. La descripción definitiva se basará en documentación oficial de cada fuente y en una muestra real.
 
+## Trabajo de inspección y preparación
+
+La inspección inicial se repartirá entre ambos para que los dos participen en la evaluación del dataset. La selección final se hará conjuntamente.
+
+- Manuel será responsable de evaluar inicialmente Chordonomicon e Isophonics y de crear herramientas Python para perfilar la calidad del corpus y sus metadatos (issue #13).
+- Noemí será responsable de evaluar inicialmente ChoCo y Chordify CASD y de desarrollar el pipeline Python que extrae, limpia, normaliza y exporta las secuencias (issue #4).
+- Ambos compararán los resultados y validarán el corpus elegido, las reglas de normalización y el formato de intercambio (issue #3).
+
+La distribución de fuentes es una división inicial para avanzar en paralelo, no una selección anticipada del dataset definitivo.
+
 ## Ficha que debe completarse para cada fuente
 
 | Campo | Qué registrar |
