@@ -2,14 +2,14 @@
 
 ## Gestión mediante GitHub Issues
 
-Cada unidad de trabajo tendrá un issue con:
-- objetivo;
-- tareas concretas;
-- dependencias;
-- criterio de aceptación;
-- responsable principal.
+Cada issue identifica una tarea, su responsable, dependencias técnicas y criterios de aceptación. El responsable desarrolla y prueba el módulo de principio a fin.
 
-El estado del trabajo se actualizará en el issue correspondiente. Las decisiones que afecten a ambos módulos (por ejemplo, normalización o formato de intercambio) se documentarán además en `docs/`.
+## Trabajo independiente
+
+- Cada integrante trabaja en sus issues y ramas sin esperar a que la otra persona revise o apruebe sus cambios.
+- Los componentes que interactúan se coordinan mediante interfaces y formatos acordados, no mediante dependencia de revisiones cruzadas.
+- Cada autor añade pruebas y documentación de su módulo.
+- Las tareas compartidas se reservan para decisiones que necesariamente afectan a ambos: contrato de datos, integración y experimentos.
 
 ## Ramas y commits
 
@@ -17,31 +17,26 @@ Se recomienda crear una rama por tarea, con un nombre descriptivo, por ejemplo:
 
 ```text
 feature/grafo-cpp
-feature/pipeline-datos
 feature/bfs
 feature/dijkstra
+feature/dataset-sample
 ```
 
 Los commits deben describir el cambio realizado. Evitar acumular cambios no relacionados en un solo commit.
 
-## Pull requests y revisión
+## Integración
 
-Antes de integrar un cambio:
-1. comprobar que compila o que los scripts se ejecutan;
-2. añadir o actualizar pruebas;
-3. describir decisiones y posibles limitaciones;
-4. solicitar revisión del otro integrante;
-5. resolver los comentarios y actualizar la documentación afectada.
-
-## Integración frecuente
-
-Se integrarán entregas pequeñas y funcionales. No se esperará al final para combinar el pipeline Python con el cargador C++.
+La integración comprobará que las interfaces acordadas son compatibles, que el proyecto compila y que se ejecutan los casos de prueba. No se establece una revisión cruzada obligatoria como requisito para cerrar cada tarea.
 
 ## Definición de terminado
 
 Una tarea se considera terminada cuando:
 - cumple su criterio de aceptación;
-- tiene pruebas adecuadas;
-- no rompe el resto del proyecto;
+- tiene pruebas adecuadas para su alcance;
+- no rompe la interfaz pública acordada;
 - está documentada en el nivel necesario;
-- ha sido revisada por la otra persona cuando afecta a interfaces o al núcleo.
+- puede utilizarse siguiendo las instrucciones del repositorio.
+
+## Uso de IA y datos
+
+La IA podrá ayudar a preparar o convertir el dataset y a elaborar scripts auxiliares. Se comprobarán los datos resultantes y se registrará la ayuda utilizada. La implementación y comprensión de los algoritmos C++ sigue siendo el objetivo académico principal.

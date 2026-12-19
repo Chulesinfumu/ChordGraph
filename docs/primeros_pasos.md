@@ -5,8 +5,7 @@
 - Git.
 - Compilador C++ compatible con C++17 (por ejemplo, GCC).
 - GNU Make.
-- Python 3 para los scripts auxiliares.
-- Dependencias Python que se indiquen en el futuro fichero de requisitos.
+- Python 3 solo para los scripts auxiliares que se mantengan finalmente.
 
 ## Obtener el proyecto
 
@@ -17,19 +16,20 @@ cd ChordGraph
 
 ## Estado actual
 
-El repositorio está en fase de diseño y organización. Todavía no contiene una aplicación C++ ni un pipeline de datos funcional. El Makefile y los comandos de ejecución se completarán conforme se incorporen los módulos.
+El repositorio está en fase de diseño y organización. Todavía no contiene una aplicación C++ ni un conjunto de datos preparado.
 
-Cuando estén implementados, el flujo previsto será:
+## Flujo previsto
 
-1. Obtener el corpus siguiendo las instrucciones y licencias indicadas en `docs/fuentes_datos.md`.
-2. Ejecutar el preprocesamiento Python con los parámetros documentados.
-3. Compilar la aplicación C++ con GNU Make.
-4. Ejecutar las consultas/algoritmos sobre los datos procesados.
-5. Ejecutar las pruebas automáticas.
-6. Generar tablas y figuras con los scripts Python.
+1. Elegir un corpus manejable y comprobar sus condiciones de uso.
+2. Preparar una muestra pequeña de secuencias y metadatos con las herramientas necesarias; se podrá utilizar IA para ayudar a interpretar el formato y generar transformaciones.
+3. Comprobar manualmente varias canciones y sus secuencias normalizadas.
+4. Compilar la aplicación C++ con GNU Make.
+5. Ejecutar consultas y algoritmos sobre el grafo y las secuencias.
+6. Ejecutar las pruebas C++.
+7. Generar tablas o figuras auxiliares solo cuando aporten valor a los experimentos.
+
+No se pretende desarrollar un pipeline Python genérico ni una plataforma de datos. Los scripts que se conserven serán pequeños, estarán documentados y permitirán repetir las transformaciones necesarias.
 
 ## Reproducir un experimento
 
-Cada experimento deberá indicar el comando exacto, la fuente y versión del corpus, los filtros, el formato de entrada, los parámetros y la carpeta de salida. Se mantendrá una muestra pequeña permitida para comprobar el funcionamiento sin descargar el corpus completo.
-
-No se deben dar por válidos resultados de una ejecución si no se puede reconstruir qué datos y parámetros los produjeron.
+Cada experimento deberá indicar la fuente y versión del corpus, las transformaciones aplicadas, los parámetros, la versión del código y los comandos utilizados. Se mantendrá una muestra pequeña permitida para comprobar el funcionamiento sin descargar el corpus completo.

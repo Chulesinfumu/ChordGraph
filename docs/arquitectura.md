@@ -1,35 +1,46 @@
 # Arquitectura propuesta
 
-## Principio de diseño
+## Prioridad académica
 
-El núcleo computacional del proyecto se implementará en **C++17**. La estructura del grafo, las consultas, BFS, Dijkstra y las cuatro funcionalidades principales se ejecutarán en C++. Python se utilizará para preparar datos, automatizar ejecuciones, analizar resultados y generar visualizaciones. Un notebook podrá documentar análisis, pero no sustituirá la implementación C++ de los algoritmos.
+ChordGraph es una práctica de AED1. La parte principal consiste en diseñar, implementar y comprender una estructura de grafo y sus algoritmos en **C++17**. El dataset musical permite dar un caso real a esas estructuras, pero su transformación no debe convertirse en el núcleo del proyecto.
 
 ## Componentes
 
-1. **Perfil y metadatos (Python).** Se inspecciona el corpus, se evalúan sus metadatos y calidad, se documentan sus licencias y se preparan filtros reproducibles por género y periodo cuando los campos sean fiables. Este trabajo se comparte entre los scripts de perfil de corpus y el pipeline de secuencias.
-2. **Extracción y normalización (Python).** Se extraen las anotaciones de acordes, se conserva cada canción como secuencia ordenada, se aplican las reglas acordadas y se exportan los datos al formato de intercambio.
-3. **Carga y modelo C++.** El cargador C++ lee los ficheros preparados y construye el grafo y las estructuras necesarias para consultar secuencias originales.
-4. **Grafo C++.** Grafo dirigido con listas de adyacencia. Cada arista mantiene, como mínimo, la frecuencia total y la cobertura por canciones.
-5. **Algoritmos y consultas C++.** Consulta de sucesores, BFS, Dijkstra probabilístico, búsqueda de progresiones reales y comparación de canciones.
-6. **Experimentación Python.** Scripts reproducibles que invocan el ejecutable C++, recogen salidas estructuradas y generan tablas o figuras. La lógica de algoritmos de grafos no debe trasladarse a Python.
-7. **Pruebas y documentación.** Casos pequeños y controlados, pruebas automáticas y comandos documentados para repetir el flujo completo.
+1. **Entrada de datos.** Se escogerá un dataset manejable. Se usarán utilidades existentes y asistencia de IA para inspeccionar y convertir los datos. Solo se crearán scripts Python pequeños para repetir los pasos que realmente lo necesiten.
+2. **Formato de intercambio.** Un formato de texto sencillo y documentado contendrá identificadores de canción, secuencias ordenadas de acordes y metadatos mínimos.
+3. **Modelo C++.** C++ cargará los datos y construirá las estructuras que se utilizarán en las consultas. La representación principal será un grafo dirigido con listas de adyacencia.
+4. **Algoritmos y consultas C++.** Consulta de sucesores, BFS, Dijkstra, búsqueda de progresiones reales y comparación de canciones.
+5. **Herramientas auxiliares.** Python podrá lanzar el ejecutable C++, guardar sus resultados y generar alguna tabla o figura. No duplicará en Python la lógica de los algoritmos de grafos.
+6. **Pruebas.** Las pruebas principales serán casos pequeños en C++ con resultados calculables a mano. Se añadirán comprobaciones puntuales al preprocesamiento solo si son necesarias.
 
 ## Flujo de ejecución
 
-`corpus original → perfil/filtros de metadatos (Python) + extracción/normalización (Python) → fichero(s) de intercambio → carga y análisis (C++) → resultados estructurados → análisis/visualización (Python)`
+`corpus → conversión/normalización mínima (apoyada por IA cuando convenga) → fichero de entrada → carga y análisis en C++ → resultados → tablas o figuras auxiliares`
 
-Los dos componentes Python se desarrollarán con responsabilidades diferenciadas y se validarán conjuntamente. Ambos deben generar datos compatibles con el contrato acordado en `docs/modelo_grafo.md`.
+## Interfaz para trabajar en paralelo
 
-## Estructura prevista
+El issue #3 fijará dos contratos pequeños:
+- **Contrato de entrada:** cómo se codifican identificadores, secuencias de acordes y metadatos mínimos.
+- **API del grafo:** operaciones públicas que necesitarán los algoritmos (consultar vértices y aristas salientes, frecuencias, cobertura y secuencias de canciones).
+
+Manuel implementará la estructura interna del grafo y publicará pronto la cabecera de esa API en #1. Noemí podrá implementar los algoritmos asignados utilizando esa API y pruebas sintéticas sin esperar al cargador de datos real.
+
+Las funciones de cada issue tendrán casos sintéticos propios, para que puedan desarrollarse y probarse en paralelo.
+
+## Estructura
 
 - `include/chordgraph/`: interfaces públicas C++.
 - `src/grafo/`: estructura del grafo y carga.
 - `src/algoritmos/`: BFS y Dijkstra.
 - `src/consultas/`: sucesores, progresiones y comparación.
-- `scripts/`: perfilado del corpus, preprocesamiento, ejecución experimental y visualización Python.
-- `tests/`: pruebas C++ y Python.
-- `docs/`: decisiones, datos, experimentos, seguimiento y memoria.
+- `scripts/`: utilidades pequeñas de inspección, preparación y visualización.
+- `tests/cpp/`: pruebas del núcleo y de los algoritmos.
+- `tests/python/`: comprobaciones puntuales de scripts auxiliares.
+
+## Uso de IA
+
+Se puede utilizar IA para entender los formatos del corpus, preparar transformaciones pequeñas, explorar muestras, generar borradores de scripts y resolver dudas. Todo resultado de preprocesamiento se comprobará con muestras y recuentos. La implementación C++ de las estructuras y algoritmos deberá ser comprendida y defendible por sus responsables, y se registrará el uso de IA conforme a las indicaciones de la asignatura.
 
 ## Estado
 
-Esta arquitectura es una guía inicial. Los detalles del formato de intercambio, la normalización y la representación exacta de metadatos quedan pendientes de la tarea conjunta de contrato de datos (#3). No hay algoritmos implementados todavía.
+Esta arquitectura es una guía inicial. El contrato de entrada y la API pública se fijarán en #3. Todavía no hay algoritmos implementados.

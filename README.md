@@ -1,74 +1,88 @@
 # ChordGraph
 
-**Análisis de sucesiones armónicas de canciones mediante grafos.**
+**Análisis de sucesiones armónicas mediante grafos dirigidos y ponderados.**
 
 Proyecto de Algoritmos y Estructuras de Datos I (AED1), Universidad de Murcia, curso 2026–2027.
 
-## Objetivo
-Construir una herramienta que modele transiciones entre acordes de canciones reales mediante un grafo dirigido y ponderado, para descubrir patrones armónicos, estudiar progresiones y comparar composiciones, géneros y épocas.
+## Objetivo académico
 
-## Modelo inicial
+El objetivo principal es diseñar, implementar y comprender una estructura de grafo y sus algoritmos en **C++**. El dataset musical sirve como caso real para aplicar las estructuras y los recorridos; su preparación no es el centro del trabajo.
+
+## Modelo
+
 - **Vértices:** acordes musicales normalizados.
 - **Aristas dirigidas:** transiciones entre acordes consecutivos.
-- **Frecuencia:** número total de apariciones.
-- **Cobertura:** número de canciones distintas que contienen la transición.
-- **Procedencia:** canciones y posiciones donde aparece cada transición.
+- **Frecuencia:** número total de apariciones de una transición.
+- **Cobertura:** número de canciones distintas que contienen esa transición.
+- **Secuencias originales:** se conservan aparte para comprobar progresiones reales.
 
-El grafo agregado permite analizar patrones del corpus. Las secuencias originales se conservarán aparte para distinguir progresiones reales de caminos que solo aparecen al combinar transiciones de canciones diferentes.
+El grafo agregado permite analizar patrones del corpus. Un camino del grafo no implica necesariamente que la progresión completa aparezca en una canción concreta.
 
 ## Problemas principales
+
 1. Consulta de acordes siguientes, ordenados por frecuencia y cobertura.
-2. Búsqueda de progresiones entre acordes: BFS minimiza transiciones y Dijkstra minimiza costes basados en probabilidades.
-3. Búsqueda de progresiones consecutivas en canciones reales y detección de patrones frecuentes.
-4. Comparación de canciones por transiciones compartidas/exclusivas y similitud inicial de Jaccard.
+2. Búsqueda de caminos entre acordes con BFS (mínimo número de aristas) y Dijkstra (mínimo coste probabilístico).
+3. Búsqueda de progresiones consecutivas en canciones reales.
+4. Comparación de canciones por transiciones compartidas y similitud de Jaccard.
+
+**La estructura del grafo y las cuatro funcionalidades se implementarán en C++.**
+
+## Tecnologías y papel de cada una
+
+- **C++17 — núcleo del proyecto:** representación del grafo, carga de datos, consultas, BFS, Dijkstra y operaciones sobre secuencias.
+- **Python — apoyo puntual:** inspeccionar y convertir el dataset, realizar filtros sencillos, lanzar ejecuciones y generar tablas o visualizaciones.
+- **IA — asistencia al trabajo auxiliar:** podrá ayudar a comprender formatos, preparar scripts de conversión y explorar los datos. Los resultados se comprobarán con muestras y pruebas; no se delegará en Python o en la IA la implementación de los algoritmos que se evalúan en AED1.
+
+No se desarrollará un framework Python complejo. Se escribirán solo los scripts necesarios para que el preprocesamiento y los experimentos sean repetibles.
 
 ## Experimentación
-- Construir grafos separados por género y aplicar las mismas consultas.
-- Repetir el análisis por periodos temporales si los metadatos lo permiten.
+
 - Comparar BFS y Dijkstra sobre las mismas parejas de acordes.
-- Representar transiciones frecuentes y progresiones encontradas.
-- Estudiar tiempos de ejecución y tamaños de grafo cuando aporte valor.
+- Comparar transiciones frecuentes por género cuando haya metadatos suficientes.
+- Analizar periodos temporales solo si las fechas del corpus son fiables.
+- Medir tamaños y tiempos cuando aporte información al análisis.
 
-## Tecnologías
-- **C++:** representación del grafo y núcleo de algoritmos y consultas.
-- **Python:** inspección, filtrado, normalización, experimentación y visualización.
-- **GitHub:** issues, seguimiento, documentación y control de versiones.
-
-El núcleo de los algoritmos de grafos se implementará en C++, según los requisitos de la actividad.
+Los recorridos y cálculos se ejecutarán en C++; Python podrá organizar y representar sus resultados.
 
 ## Estructura
+
 | Ruta | Contenido |
 |---|---|
 | `include/chordgraph/` | Interfaces C++ |
 | `src/grafo/` | Grafo y carga de datos |
 | `src/algoritmos/` | BFS, Dijkstra y auxiliares |
-| `src/consultas/` | Consultas y análisis de canciones |
-| `scripts/` | Procesamiento, experimentación y visualización Python |
-| `data/raw/`, `data/processed/` | Datos originales y procesados (no subir corpus sin revisar licencias) |
-| `data/samples/` | Muestras pequeñas reproducibles |
-| `tests/` | Pruebas C++ y Python |
-| `ejercicios/` | Casos didácticos pequeños |
-| `docs/` | Diseño, decisiones, seguimiento y memoria |
+| `src/consultas/` | Sucesores, progresiones y comparación |
+| `scripts/` | Scripts auxiliares de datos y experimentación |
+| `data/` | Datos locales y muestras permitidas |
+| `tests/cpp/` | Pruebas del núcleo C++ |
+| `tests/python/` | Pruebas puntuales de scripts |
+| `docs/` | Diseño, decisiones, problemas y memoria |
 | `results/` | Tablas y figuras |
 
 ## Preparación
-Requisitos iniciales: compilador compatible con C++17, GNU Make y Python 3.
+
+Requisitos iniciales: compilador compatible con C++17 y GNU Make. Python 3 se necesitará únicamente para los scripts auxiliares que finalmente se mantengan.
 
 ```bash
 make
 make test
 ```
-Los objetivos del Makefile se ampliarán a medida que se implementen los módulos. Consulta [docs/arquitectura.md](docs/arquitectura.md) y [docs/primeros_pasos.md](docs/primeros_pasos.md).
+
+Consulta [la arquitectura](docs/arquitectura.md), [los primeros pasos](docs/primeros_pasos.md) y [el reparto](docs/reparto_trabajo.md).
 
 ## Organización
-El trabajo se seguirá mediante [GitHub Issues](https://github.com/Chulesinfumu/ChordGraph/issues). Véanse [reparto](docs/reparto_trabajo.md), [seguimiento](docs/seguimiento.md), [problemas](docs/problemas.md) y [registro de IA](docs/uso_ia.md).
+
+El trabajo se seguirá mediante [GitHub Issues](https://github.com/Chulesinfumu/ChordGraph/issues).
 
 ## Reproducibilidad y datos
-Registrar fuente, versión, licencia, filtros, normalización, parámetros y comandos. No subir datasets completos sin comprobar licencias y tamaño.
+
+Se documentarán la fuente, versión, licencia, transformaciones esenciales, parámetros y comandos. No se subirán datasets completos sin comprobar licencias y tamaño.
 
 ## Estado
+
 **Fase inicial: organización y diseño.** Los algoritmos y funcionalidades aún no están implementados.
 
 ## Referencias
+
 - [Actividad del tema 4: Grafos (AED1)](https://aed-umu.github.io/aed-grafos-ejemplo/)
 - [Repositorio de ejemplo de AED-UMU](https://github.com/AED-UMU/aed-grafos-ejemplo)

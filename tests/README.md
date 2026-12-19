@@ -1,7 +1,13 @@
 # Pruebas
 
-Las pruebas cubrirán tanto los componentes C++ como los scripts Python.
+La prioridad de las pruebas es validar el núcleo C++.
 
-Se priorizarán conjuntos pequeños construidos manualmente que permitan comprobar las respuestas esperadas: frecuencias y cobertura de aristas, orden de sucesores, reconstrucción de caminos, costes de Dijkstra, coincidencias de progresiones y similitud entre canciones.
+Se utilizarán grafos y secuencias pequeños, diseñados para que las respuestas se puedan calcular manualmente. Como mínimo se probarán:
+- inserción y consulta de vértices/aristas;
+- frecuencias y cobertura;
+- sucesores ordenados;
+- caminos BFS y Dijkstra;
+- búsqueda de progresiones consecutivas;
+- comparación de canciones y Jaccard.
 
-Los casos de prueba y sus resultados esperados se documentarán para facilitar la reproducción.
+Los scripts Python auxiliares tendrán comprobaciones puntuales de conversión y consistencia, no una suite de procesamiento extensa.

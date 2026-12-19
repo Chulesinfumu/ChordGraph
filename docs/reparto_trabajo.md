@@ -2,105 +2,104 @@
 
 ## Criterio general
 
-El reparto se diseña para que los dos integrantes participen tanto en el **núcleo C++ de grafos** como en la **preparación del dataset**. No habrá una persona dedicada exclusivamente a Python ni otra dedicada exclusivamente a C++.
+La práctica se centra en el diseño, implementación y comprensión de un **grafo y sus algoritmos en C++**. El dataset es el caso de uso para probarlos. Python se utilizará solo como ayuda puntual para inspeccionar, convertir o filtrar los datos y presentar resultados. No dedicaremos una parte importante del proyecto a construir una infraestructura de procesamiento Python.
 
-El proyecto mantiene esta separación:
-- **C++17:** grafo dirigido, carga del modelo que utilizarán las consultas, BFS, Dijkstra y las funcionalidades P1–P4.
-- **Python:** inspección de fuentes, preparación y validación de datos, filtros de metadatos, automatización de ejecuciones, análisis y visualización.
+Cada integrante tiene tareas propias y un responsable claro. La idea es trabajar en paralelo, como en la organización de la práctica de ALF: cada uno desarrolla, prueba y documenta sus módulos. No se establece una revisión cruzada obligatoria ni se condiciona la finalización de una tarea a que la otra persona revise o apruebe su código.
 
-Los responsables principales impulsan cada módulo, pero ambos revisarán el código del otro, probarán el flujo completo y deberán poder explicar el proyecto entero.
-
-## Reparto de C++ y algoritmos
+## Reparto principal: C++
 
 ### Manuel
 
-1. **Infraestructura del grafo y cargador (#1).** Implementación en C++17 de vértices, listas de adyacencia, aristas, frecuencias, cobertura y carga del formato acordado.
-2. **BFS (#2).** Recorrido en C++ para minimizar el número de transiciones y reconstrucción del camino.
-3. **Comparación de canciones (#8).** Cálculo en C++ de transiciones compartidas/exclusivas y similitud Jaccard.
+1. **Grafo y cargador (#1).** Implementar en C++17 los vértices, listas de adyacencia, aristas, frecuencias, cobertura y carga del formato acordado.
+2. **BFS (#2).** Implementar el recorrido que minimiza el número de transiciones y la reconstrucción del camino.
+3. **Comparación de canciones (#8).** Calcular en C++ las transiciones comunes/exclusivas y la similitud de Jaccard.
 
 ### Noemí
 
-1. **Consulta de sucesores (#5).** Consulta C++ de sucesores directos ordenados por frecuencia, mostrando frecuencia y cobertura.
-2. **Búsqueda de progresiones reales (#6).** Búsqueda en C++ de secuencias consecutivas dentro de las canciones originales, con canción y posición.
-3. **Dijkstra (#7).** Recorrido C++ que minimiza el coste derivado de probabilidades de transición.
+1. **Consulta de sucesores (#5).** Obtener en C++ los sucesores directos ordenados por frecuencia, mostrando frecuencia y cobertura.
+2. **Búsqueda de progresiones reales (#6).** Buscar en C++ subsecuencias consecutivas dentro de las canciones originales y devolver canción y posición.
+3. **Dijkstra (#7).** Implementar en C++ el camino de menor coste basado en probabilidades de transición.
 
-Así, cada integrante tiene tres bloques principales de implementación C++. Manuel asume la infraestructura común del grafo; Noemí asume Dijkstra y la búsqueda de progresiones sobre las secuencias conservadas. Las tareas tienen distinta naturaleza, por lo que la carga se revisará en las pruebas y la integración, no solo contando issues.
+Cada uno tiene tres bloques de C++. Manuel se ocupa de la estructura común y BFS; Noemí desarrolla tres funcionalidades algorítmicas sobre la interfaz pública del grafo, incluyendo Dijkstra y la búsqueda en secuencias. La consulta P1 es más acotada; la búsqueda P3 y Dijkstra aportan el trabajo algorítmico más sustancial de su parte.
 
-## Reparto de preparación del dataset
+## Preparación del dataset: trabajo auxiliar y acotado
 
-La preparación del corpus también se divide entre los dos; no será responsabilidad exclusiva de Noemí.
+No queremos convertir la práctica en un proyecto de ingeniería de datos. Se elegirá un corpus manejable y se utilizarán herramientas existentes y asistencia de IA para entender sus formatos y preparar los ficheros. Solo se escribirán scripts pequeños cuando sean necesarios para repetir la conversión o los filtros.
 
-### Manuel — perfil y preparación de metadatos (#13)
+### Manuel — inspección y metadatos (#13)
 
-- Inspeccionar fuentes candidatas y documentar formato, licencia y limitaciones.
-- Crear scripts Python para perfilar el corpus: número de canciones, secuencias vacías/incompletas, duplicados, valores ausentes y cobertura de metadatos.
-- Preparar y validar metadatos asociados a cada canción.
-- Implementar filtros reproducibles por género y periodo cuando los metadatos sean fiables.
-- Generar estadísticas y subconjuntos experimentales sin alterar el orden de las secuencias.
+- Evaluar inicialmente Chordonomicon e Isophonics.
+- Registrar licencia, formato, tamaño y limitaciones.
+- Examinar los metadatos disponibles y generar estadísticas básicas.
+- Preparar, si los datos lo permiten, una selección sencilla por género o periodo.
+- Mantener la relación entre identificador de canción y metadatos.
 
-### Noemí — extracción y normalización de secuencias (#4)
+### Noemí — secuencias y normalización (#4)
 
-- Inspeccionar fuentes candidatas y documentar formato, licencia y limitaciones.
-- Extraer las anotaciones de acordes y conservar la secuencia ordenada de cada canción.
-- Aplicar las reglas de normalización acordadas.
-- Tratar anotaciones vacías, acordes no reconocidos y datos malformados.
-- Exportar secuencias al formato de intercambio que leerá C++.
-- Añadir pruebas Python y muestras reducidas reproducibles.
+- Evaluar inicialmente ChoCo y Chordify CASD.
+- Extraer una muestra de secuencias de acordes del corpus finalmente elegido.
+- Aplicar las reglas de normalización que se acuerden en #3.
+- Convertir las secuencias a un formato de entrada sencillo para C++.
+- Utilizar IA para ayudar con la conversión si resulta útil, comprobando siempre el resultado con ejemplos concretos.
 
-### Trabajo conjunto sobre los datos
+### Decisiones compartidas sobre los datos (#3)
 
-- Elegir el corpus final después de comparar cobertura, calidad, metadatos, licencias y facilidad de reproducción.
-- Decidir conjuntamente las reglas de normalización y el contrato de intercambio (#3).
-- Validar que el filtrado de Manuel y la extracción/normalización de Noemí producen identificadores y secuencias coherentes.
-- Ejecutar al menos una vez el pipeline completo entre ambos y revisar los resultados del otro.
+- Escoger el corpus definitivo tras revisar las candidatas y sus condiciones de uso.
+- Acordar cómo se representa un acorde y qué metadatos mínimos se conservan.
+- Fijar un formato simple de intercambio entre el preprocesamiento y el programa C++.
+- Preparar una muestra pequeña que sirva para las pruebas.
 
-No se fijará una fuente definitiva sin comprobar primero sus condiciones de uso y la estructura real de sus anotaciones.
+La preparación se dará por terminada cuando tengamos datos correctos y suficientes para probar el grafo. No se exigirá un pipeline sofisticado, una base de datos compleja ni automatizaciones innecesarias.
 
-## Trabajo conjunto transversal
+## Cómo evitar bloqueos entre tareas
 
-1. **Contrato de datos (#3):** acordar representación canónica, metadatos, anomalías, procedencia y formato de intercambio.
-2. **Integración y pruebas (#10):** integrar C++ y Python, crear pruebas con datos sintéticos y una muestra real permitida.
-3. **Experimentación (#11):** ambos seleccionarán consultas, compararán BFS y Dijkstra, analizarán géneros/periodos y revisarán las conclusiones.
-4. **Documentación y memoria (#12):** cada uno redactará las partes relacionadas con sus módulos y ambos revisarán la memoria completa.
+- El issue #3 fija desde el principio el formato mínimo de entrada y la interfaz pública que utilizarán los módulos.
+- Manuel publicará pronto la cabecera/API del grafo en #1. Noemí podrá implementar sus algoritmos contra esa interfaz y contra grafos sintéticos sin esperar a que esté terminado el cargador o el dataset real.
+- Cada responsable puede crear sus propios casos de prueba sintéticos y desarrollar su módulo de forma independiente.
+- Los módulos se integrarán cuando estén listos; las dependencias serán de interfaz y formato, no de revisiones o aprobaciones personales.
+
+Es normal que ambos necesiten comprender las entradas, salidas y funcionamiento general de los otros componentes para utilizar el programa y hacer los experimentos. Eso no implica que deban compartir la implementación ni revisar cada cambio de código.
+
+## Tareas comunes
+
+- **#3 — Contrato de datos:** única decisión inicial que requiere acuerdo de ambos.
+- **#10 — Integración:** conectar módulos usando las interfaces fijadas y resolver incompatibilidades.
+- **#11 — Experimentos:** acordar qué se mide y ejecutar los análisis previstos.
+- **#12 — Memoria:** cada uno redacta las partes de sus módulos; ambos participan en introducción, resultados y conclusiones.
 
 ## Mapa de issues
 
-| Issue | Trabajo | Responsable principal |
+| Issue | Trabajo | Responsable |
 |---|---|---|
 | [#1](https://github.com/Chulesinfumu/ChordGraph/issues/1) | Grafo dirigido y cargador C++ | Manuel |
 | [#2](https://github.com/Chulesinfumu/ChordGraph/issues/2) | BFS en C++ | Manuel |
-| [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de datos y normalización acordada | Ambos |
-| [#4](https://github.com/Chulesinfumu/ChordGraph/issues/4) | Extracción, limpieza y normalización de secuencias en Python | Noemí |
+| [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de datos e interfaz común | Ambos |
+| [#4](https://github.com/Chulesinfumu/ChordGraph/issues/4) | Preparación mínima y normalización de secuencias | Noemí |
 | [#5](https://github.com/Chulesinfumu/ChordGraph/issues/5) | P1: sucesores frecuentes en C++ | Noemí |
-| [#6](https://github.com/Chulesinfumu/ChordGraph/issues/6) | P3: búsqueda real de progresiones en C++ | Noemí |
-| [#7](https://github.com/Chulesinfumu/ChordGraph/issues/7) | Dijkstra probabilístico en C++ | Noemí |
+| [#6](https://github.com/Chulesinfumu/ChordGraph/issues/6) | P3: progresiones reales en C++ | Noemí |
+| [#7](https://github.com/Chulesinfumu/ChordGraph/issues/7) | Dijkstra en C++ | Noemí |
 | [#8](https://github.com/Chulesinfumu/ChordGraph/issues/8) | P4: comparación de canciones en C++ | Manuel |
-| [#9](https://github.com/Chulesinfumu/ChordGraph/issues/9) | Automatización experimental y visualización Python | Manuel, con revisión de Noemí |
-| [#10](https://github.com/Chulesinfumu/ChordGraph/issues/10) | Integración y pruebas de extremo a extremo | Ambos |
-| [#11](https://github.com/Chulesinfumu/ChordGraph/issues/11) | Experimentos y análisis de resultados | Ambos |
+| [#9](https://github.com/Chulesinfumu/ChordGraph/issues/9) | Lanzar experimentos y visualizar resultados | Manuel |
+| [#10](https://github.com/Chulesinfumu/ChordGraph/issues/10) | Integración técnica y prueba completa | Manuel, con aportación de cada autor en su módulo |
+| [#11](https://github.com/Chulesinfumu/ChordGraph/issues/11) | Experimentos y análisis | Ambos, con apartados diferenciados |
 | [#12](https://github.com/Chulesinfumu/ChordGraph/issues/12) | Reproducibilidad y memoria | Ambos |
-| [#13](https://github.com/Chulesinfumu/ChordGraph/issues/13) | Perfil y preparación de metadatos del corpus en Python | Manuel |
+| [#13](https://github.com/Chulesinfumu/ChordGraph/issues/13) | Inspección y metadatos básicos del corpus | Manuel |
 
 ## Orden recomendado
 
-1. Cerrar #3 entre ambos: contrato de datos y normalización.
-2. Avanzar en paralelo con #4 y #13 (preparación Python) y #1 (grafo/cargador C++), utilizando primero datos sintéticos acordados.
-3. Cuando la API del grafo esté estable, implementar #2, #5, #7 y #8. #6 necesita que se conserven y puedan consultar las secuencias originales.
-4. Integrar y probar el flujo completo en #10.
-5. Ejecutar los experimentos en #11 y cerrar documentación/memoria en #12.
+1. Acordar el contrato mínimo y la API en #3.
+2. Manuel publica la interfaz del grafo en #1 y puede continuar su implementación.
+3. Cada uno desarrolla su parte C++ con grafos/canciones sintéticos: Manuel #2 y #8; Noemí #5, #6 y #7.
+4. En paralelo, se prepara solo la muestra de datos necesaria: Manuel #13 y Noemí #4.
+5. Se integran los módulos y se ejecutan pruebas finales en #10.
+6. Se realizan los experimentos y se redacta la memoria en #11 y #12.
 
-## Revisión cruzada y equilibrio
+## Comunicación y comprensión
 
-- Cada responsable debe incluir pruebas de su módulo y explicar sus decisiones al otro.
-- Manuel revisará especialmente la búsqueda de progresiones y Dijkstra; Noemí revisará el modelo del grafo, BFS y la comparación de canciones.
-- Ambos comprobarán el pipeline Python y el paso de datos hacia C++.
-- Ambos compilarán, ejecutarán y verificarán las cuatro funcionalidades.
-- Si una tarea resulta sensiblemente más costosa de lo previsto, se redistribuirá trabajo pendiente antes de seguir acumulando tareas en una sola persona.
+No se exige revisión cruzada ni aprobación del otro para cerrar un issue. Cada responsable se ocupa de implementar, probar y documentar su propio trabajo.
 
-## Estado de las asignaciones
-
-El reparto y las responsabilidades están definidos en este documento y en los issues. La asignación formal de Noemí en GitHub queda pendiente de que su cuenta tenga permisos efectivos de colaboradora en el repositorio privado. Una vez que GitHub reconozca su acceso, se le podrán asignar #4, #5, #6 y #7, y añadirla a los issues conjuntos #3, #10, #11 y #12.
+Cuando una tarea o un experimento utilice el módulo de la otra persona, será necesario entender su interfaz, qué calcula, qué datos recibe y cómo interpretar el resultado. Se compartirán las explicaciones necesarias para integrar y defender el proyecto, sin convertirlo en una dependencia permanente entre desarrolladores.
 
 ## Criterio de finalización
 
-El proyecto estará listo cuando el flujo completo pueda reproducirse desde instrucciones documentadas, los algoritmos principales estén implementados en C++, existan pruebas con casos controlados y los experimentos presenten resultados verificables.
+El proyecto estará listo cuando el grafo y los algoritmos principales estén implementados y probados en C++, se puedan ejecutar las cuatro funcionalidades sobre datos de ejemplo y del corpus, y otra persona pueda reproducir los experimentos siguiendo la documentación.

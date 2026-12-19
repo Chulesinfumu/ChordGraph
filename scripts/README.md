@@ -1,9 +1,11 @@
-# Scripts auxiliares Python
+# Scripts auxiliares
 
-Esta carpeta contendrá utilidades para:
-- inspeccionar las fuentes y sus metadatos;
-- filtrar, normalizar y exportar secuencias de acordes;
-- automatizar ejecuciones del programa C++;
-- analizar resultados y generar tablas/figuras.
+Esta carpeta contendrá únicamente los scripts que resulten necesarios para:
+- convertir una muestra del corpus al formato de entrada de C++;
+- aplicar algún filtro sencillo de metadatos;
+- lanzar ejecuciones y guardar resultados;
+- generar tablas o figuras para la memoria.
 
-La búsqueda en grafos, BFS, Dijkstra y las consultas principales se implementarán en C++.
+Se priorizarán utilidades existentes y asistencia de IA para las conversiones de datos. No se construirá un framework de procesamiento Python ni se duplicarán en Python las estructuras, consultas o algoritmos de grafos.
+
+Cada script deberá indicar su propósito, los argumentos y un ejemplo de ejecución.
