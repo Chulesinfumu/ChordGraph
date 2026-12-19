@@ -1,0 +1,33 @@
+# C++
+build/
+bin/
+*.o
+*.a
+*.so
+ChordGraph
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Datos descargados o procesados: no subir datasets completos
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+data/samples/*
+!data/samples/.gitkeep
+
+# Resultados generados
+results/*
+!results/figures/.gitkeep
+!results/tables/.gitkeep
+
+# Entornos y editores
+.vscode/
+.idea/
+.DS_Store
