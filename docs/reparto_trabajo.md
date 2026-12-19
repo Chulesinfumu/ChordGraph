@@ -85,14 +85,19 @@ Es normal que ambos necesiten comprender las entradas, salidas y funcionamiento 
 | [#12](https://github.com/Chulesinfumu/ChordGraph/issues/12) | Reproducibilidad y memoria | Ambos |
 | [#13](https://github.com/Chulesinfumu/ChordGraph/issues/13) | Inspección y metadatos básicos del corpus | Manuel |
 
-## Orden recomendado
+## Orden de resolución
 
-1. Acordar el contrato mínimo y la API en #3.
-2. Manuel publica la interfaz del grafo en #1 y puede continuar su implementación.
-3. Cada uno desarrolla su parte C++ con grafos/canciones sintéticos: Manuel #2 y #8; Noemí #5, #6 y #7.
-4. En paralelo, se prepara solo la muestra de datos necesaria: Manuel #13 y Noemí #4.
-5. Se integran los módulos y se ejecutan pruebas finales en #10.
-6. Se realizan los experimentos y se redacta la memoria en #11 y #12.
+La secuencia detallada y oficial está en [docs/hoja_de_ruta.md](hoja_de_ruta.md). Resumen:
+
+1. #3 — contrato de entrada y API pública.
+2. En paralelo: #1 grafo C++, #4 muestra/normalización y #13 metadatos.
+3. En paralelo, tras publicarse la API: #2 BFS, #5 sucesores, #6 progresiones, #7 Dijkstra y #8 Jaccard.
+4. #10 — integración y pruebas de extremo a extremo.
+5. #9 — comandos de ejecución y visualización auxiliar.
+6. #11 — experimentos y análisis.
+7. #12 — documentación final y memoria.
+
+Los issues #4 y #13 pueden avanzar a la vez. Los algoritmos se desarrollan primero con ejemplos sintéticos; no tienen que esperar al dataset real.
 
 ## Comunicación y comprensión
 

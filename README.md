@@ -68,7 +68,7 @@ make
 make test
 ```
 
-Consulta [la arquitectura](docs/arquitectura.md), [los primeros pasos](docs/primeros_pasos.md) y [el reparto](docs/reparto_trabajo.md).
+Consulta [la hoja de ruta y orden de issues](docs/hoja_de_ruta.md), [la arquitectura](docs/arquitectura.md), [los primeros pasos](docs/primeros_pasos.md) y [el reparto](docs/reparto_trabajo.md).
 
 ## Organización
 
