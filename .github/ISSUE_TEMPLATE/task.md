@@ -15,9 +15,13 @@ Describe qué se debe conseguir.
 - [ ] Tarea concreta 1
 - [ ] Tarea concreta 2
 
+## Responsable
+
+Indica quién implementa y prueba esta tarea.
+
 ## Dependencias
 
-Indica issues o decisiones previas necesarias.
+Indica interfaces o decisiones previas necesarias. Evita dependencias personales que no sean imprescindibles.
 
 ## Implementación y lenguaje
 
@@ -28,4 +32,4 @@ Indica qué parte corresponde a C++ y qué parte, si procede, es auxiliar en Pyt
 - [ ] El resultado cumple el objetivo.
 - [ ] Hay pruebas o un ejemplo reproducible.
 - [ ] Se ha actualizado la documentación necesaria.
-- [ ] El cambio ha sido revisado por el otro integrante.
+- [ ] La tarea puede integrarse utilizando las interfaces acordadas.

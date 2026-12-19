@@ -1,6 +1,17 @@
 # Registro de uso de herramientas de IA
 
-La memoria de la actividad incluirá una descripción fiel del uso de herramientas de IA, conforme al enunciado y a las indicaciones del profesorado. Este fichero servirá como registro durante el desarrollo.
+La memoria de la actividad incluirá una descripción fiel del uso de herramientas de IA, conforme al enunciado y a las indicaciones del profesorado.
+
+## Usos previstos
+
+La IA podrá utilizarse como apoyo especialmente en tareas auxiliares:
+- entender la estructura y el formato de los datasets;
+- preparar o adaptar conversiones pequeñas de datos;
+- identificar campos y metadatos;
+- generar borradores de scripts de filtrado o visualización;
+- explicar errores y ayudar a interpretar resultados.
+
+El núcleo académico de la práctica —estructura del grafo, representación, consultas, BFS, Dijkstra y demás algoritmos en C++— debe ser comprendido por quien lo implemente. La asistencia de IA no sustituye la comprensión, las decisiones de diseño ni las pruebas.
 
 ## Qué registrar
 
@@ -8,9 +19,9 @@ Para cada uso relevante:
 - fecha;
 - herramienta utilizada;
 - tarea para la que se utilizó;
-- tipo de ayuda recibida (explicación, propuesta de diseño, generación o revisión de código, depuración, redacción, etc.);
+- tipo de ayuda recibida;
 - partes del resultado que se conservaron o modificaron;
-- comprobaciones realizadas por los integrantes.
+- comprobaciones realizadas para validar el resultado.
 
 ## Plantilla de registro
 
@@ -22,5 +33,6 @@ Para cada uso relevante:
 
 - No atribuir a los integrantes código o decisiones generadas por una herramienta sin indicarlo.
 - No presentar una propuesta de IA como una decisión validada sin revisarla.
-- Comprobar el código con pruebas y comprenderlo antes de integrarlo.
-- Mantener un registro suficiente para redactar la declaración de uso en la memoria.
+- Comprobar las conversiones de datos con muestras concretas y recuentos.
+- Probar los algoritmos C++ con casos pequeños cuyo resultado se conozca.
+- Mantener un registro suficiente para redactar la declaración de uso de IA en la memoria.

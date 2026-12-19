@@ -13,9 +13,9 @@ Describe el cambio y el issue relacionado.
 - [ ] Compila correctamente (cuando corresponda).
 - [ ] Se han ejecutado las pruebas relevantes.
 - [ ] Se han incluido o actualizado casos de prueba.
-- [ ] Se ha comprobado la reproducción del ejemplo afectado.
+- [ ] Se ha comprobado el ejemplo afectado.
 - [ ] Se ha actualizado la documentación.
 
-## Revisión
+## Integración
 
-Indica decisiones pendientes, limitaciones o puntos que debe revisar la otra persona.
+Indica qué interfaces utiliza el cambio, qué otros módulos necesitan sus resultados y si hay incompatibilidades pendientes.
