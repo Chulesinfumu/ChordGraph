@@ -35,20 +35,30 @@ int main() {
                 {"verse_1", {"E", "F"}},
                 {"outro_1", {"C"}}
             }
+        },
+        {
+            104,
+            std::nullopt,
+            std::nullopt,
+            {
+                {"verse_1", {"A", "G", "A", "C"}}
+            }
         }
     };
 
     const Grafo grafo(canciones);
 
-    assert(grafo.obtenerCanciones().size() == 3);
-    assert(grafo.obtenerVertices().size() == 5);
+    assert(grafo.obtenerCanciones().size() == 4);
+    assert(grafo.obtenerVertices().size() == 6);
 
+    const auto idA = grafo.buscarAcorde("A");
     const auto idC = grafo.buscarAcorde("C");
     const auto idG = grafo.buscarAcorde("G");
     const auto idF = grafo.buscarAcorde("F");
     const auto idAm = grafo.buscarAcorde("Am");
     const auto idE = grafo.buscarAcorde("E");
 
+    assert(idA.has_value());
     assert(idC.has_value());
     assert(idG.has_value());
     assert(idF.has_value());
@@ -90,11 +100,21 @@ int main() {
     assert(verticeC->acorde == "C");
     assert(grafo.obtenerVertice(999) == nullptr);
 
+    const Vertice* verticeA = grafo.obtenerVertice(*idA);
+    assert(verticeA != nullptr);
+    assert(verticeA->salientes.size() == 2);
+    assert(grafo.obtenerVertice(verticeA->salientes[0].destino)->acorde == "C");
+    assert(grafo.obtenerVertice(verticeA->salientes[1].destino)->acorde == "G");
+
     const Cancion* cancion101 = grafo.obtenerCancion(101);
     assert(cancion101 != nullptr);
     assert(cancion101->generoPrincipal.has_value());
     assert(*cancion101->generoPrincipal == "pop");
     assert(grafo.obtenerCancion(999) == nullptr);
+
+    const Grafo grafoVacio(std::vector<Cancion>{});
+    assert(grafoVacio.obtenerVertices().empty());
+    assert(grafoVacio.obtenerCanciones().empty());
 
     bool detectoIdDuplicado = false;
     try {
