@@ -1,10 +1,10 @@
 # Contrato de datos y API pública de ChordGraph
 
-**Versión:** 1.0  
+**Versión:** 1.1  
 **Estándar:** C++17  
 **Estado:** contrato acordado para comenzar la implementación paralela de los algoritmos.
 
-Este es el documento técnico de referencia para Manuel, Noemí y sus herramientas de desarrollo. El cargador, el grafo y los algoritmos deben respetar estas reglas. Si una implementación descubre un caso del corpus incompatible con ellas, debe documentarlo y acordar el cambio antes de introducir una interpretación distinta.
+Este es el documento técnico de referencia para Manuel, Noemí y sus herramientas de desarrollo. La presentación del Tema 4 facilitada por el profesor del grupo es la referencia académica prioritaria para la representación y los algoritmos de grafos. El PDF de otro grupo solo se utilizará como apoyo si no contradice esa presentación. El cargador, el grafo y los algoritmos deben respetar estas reglas. Si una implementación descubre un caso del corpus incompatible con ellas, debe documentarlo y acordar el cambio antes de introducir una interpretación distinta.
 
 ## 1. Fuente de datos y alcance
 
@@ -147,12 +147,14 @@ Para construir el grafo, la etiqueta completa se trata como una cadena opaca. No
 
 ## 6. Construcción y estadísticas del grafo
 
-El grafo es **dirigido** y utiliza **listas de adyacencia**.
+El grafo es **dirigido y etiquetado** y utiliza **listas de adyacencia**, tal como se describe en el Tema 4 (apartado 4.2.2).
 
 - **Vértice:** una etiqueta de acorde distinta.
 - **Arista:** transición dirigida entre dos acordes consecutivos dentro de una misma sección.
-- **Frecuencia:** número total de veces que aparece esa transición en el corpus.
-- **Cobertura:** número de canciones distintas que contienen esa transición al menos una vez.
+- **Etiqueta/estadísticas de la arista:** frecuencia total y cobertura por canciones distintas.
+- **Peso utilizado por Dijkstra:** coste numérico calculado a partir de la frecuencia de la arista y de la frecuencia saliente total del vértice origen.
+
+La estructura interna será equivalente a un vector/array indexado por vértice, donde cada posición contiene la lista de aristas salientes. El vector de vértices se indexa desde 0 en C++; el identificador interno coincide con su posición. El diccionario de etiquetas de acordes solo permite localizar ese índice a partir de la cadena original.
 
 Reglas de agregación:
 
@@ -184,6 +186,7 @@ public:
     ) const;
 
     const Vertice* obtenerVertice(IdAcorde id) const;
+    const Arista* obtenerArista(IdAcorde origen, IdAcorde destino) const;
     const Cancion* obtenerCancion(IdCancion id) const;
 
     std::size_t frecuenciaSalienteTotal(IdAcorde origen) const;
@@ -194,12 +197,15 @@ Comportamiento:
 
 - `buscarAcorde` devuelve el identificador interno o `std::nullopt` si no existe.
 - `obtenerVertice` y `obtenerCancion` devuelven un puntero constante o `nullptr` si el identificador no existe.
+- `obtenerArista(origen, destino)` devuelve la arista dirigida o `nullptr` si alguno de los vértices no existe o no hay conexión directa.
 - `frecuenciaSalienteTotal` suma las frecuencias de todas las aristas salientes del vértice; devuelve 0 si no existe.
-- `Vertice::salientes` contiene las aristas dirigidas del vértice.
-- Los vectores devueltos son referencias constantes. No se permite modificar el grafo a través de la API.
+- `Vertice::salientes` contiene las aristas dirigidas del vértice y permite iterar sobre sus adyacentes salientes.
+- Los vectores devueltos son referencias constantes. No se permite modificar el grafo a través de la API después de construirlo.
+- La construcción a partir de canciones realiza internamente la inserción de vértices y aristas. No se exponen operaciones de borrado porque el corpus se carga como un grafo agregado estático.
+- No se mantiene una segunda lista de adyacencia entrante: el proyecto solo necesita iterar sobre aristas salientes y los apuntes señalan que obtener las entrantes es menos frecuente y menos eficiente con esta representación.
 - El constructor rechaza identificadores de canción duplicados o etiquetas de acorde vacías mediante `std::invalid_argument`.
 
-Las aristas salientes se almacenarán ordenadas por etiqueta de acorde destino, en orden lexicográfico, para que los recorridos sean reproducibles.
+Las aristas salientes se almacenarán ordenadas por etiqueta de acorde destino, en orden lexicográfico, para que los recorridos sean reproducibles. Esta API cubre las operaciones necesarias del TAD para construir el grafo, consultar una arista y recorrer los vecinos salientes; las operaciones genéricas no utilizadas quedan fuera del alcance.
 
 ## 8. API de consultas y algoritmos
 
@@ -238,14 +244,18 @@ ResultadoBFS buscarCaminoBFS(
 );
 ```
 
-El camino incluye origen y destino. BFS minimiza el número de aristas, no la frecuencia ni la probabilidad. Su implementación seguirá el recorrido en anchura de los apuntes (cola FIFO y array de visitados), añadiendo un array de padres para poder reconstruir el camino solicitado.
+El camino incluye origen y destino. BFS minimiza el número de aristas, no la frecuencia ni la probabilidad. Se seguirá la búsqueda primero en anchura del apartado 4.3.1.2 del PowerPoint del profesor: cola FIFO, marcas de visitado y exploración de los adyacentes salientes. Para construir el camino de expansión se utilizará el array `marca` descrito en la diapositiva 37, que combina visitado y padre:
+
+- `marca[v]` sin valor (`std::nullopt`): vértice no visitado.
+- `marca[origen] = origen`: raíz del recorrido.
+- `marca[v] = padre`: vértice visitado y predecesor que lo descubrió.
 
 Esquema de implementación:
-1. Inicializar `visitado` a `false` y `padre` sin predecesor.
-2. Marcar el origen como visitado e introducirlo en una cola FIFO.
+1. Inicializar `marca` sin valores y crear una cola FIFO.
+2. Marcar el origen asignándole como padre a sí mismo e introducirlo en la cola.
 3. Mientras la cola no esté vacía, extraer el primer vértice y recorrer sus aristas salientes.
-4. Cada destino no visitado se marca al descubrirlo, se registra su padre y se introduce en la cola.
-5. Al terminar el recorrido alcanzable, reconstruir el camino desde el destino siguiendo `padre` hasta el origen.
+4. Cada destino sin marca se marca al descubrirlo, guarda como marca el vértice actual y se introduce en la cola.
+5. Si se alcanza el destino, reconstruir el camino desde él siguiendo las marcas hasta llegar al origen.
 
 - Si origen y destino existen y son iguales, devuelve `encontrado = true`, camino con ese único vértice y 0 transiciones.
 - Si no existe un camino o alguno de los identificadores no es válido, devuelve `encontrado = false`, camino vacío y 0 transiciones.
@@ -306,12 +316,12 @@ coste(A, B) = -log(P(B | A))
 
 Dijkstra minimiza la suma de esos costes. El resultado representa el modelo probabilístico de primer orden del grafo agregado; no garantiza que el camino completo aparezca en una canción real.
 
-**Implementación siguiendo los apuntes:** se utilizarán los arrays `D` (distancias provisionales), `P` (padres) y `T` (visitados). Se inicializará `D` a infinito, salvo `D[origen] = 0`; `P` sin padre, salvo `P[origen] = origen`; y `T` a `false`. En cada iteración se seleccionará mediante un recorrido de los vértices el no visitado con menor `D`, se marcará en `T` y se relajarán sus aristas salientes hacia vértices no visitados. Si la menor distancia restante es infinita, se termina porque los demás vértices son inalcanzables. Finalmente se reconstruye el camino siguiendo `P` desde el destino hasta el origen. No se utilizará una cola de prioridad ni un heap en esta primera implementación: seguiremos la versión clásica presentada en las diapositivas 49–51. La complejidad será `O(|V|² + |E|)`, que en el análisis de los apuntes se expresa como `O(|V|²)` para listas de adyacencia.
+**Implementación siguiendo el PowerPoint del profesor (apartado 4.3.3.1, diapositivas 56–61):** se utilizarán los arrays `D` (distancias provisionales), `P` (padres) y `S` (vértices escogidos). La inicialización seguirá el planteamiento de los apuntes: para cada vértice distinto del origen, `D[v]` será el coste de la arista directa desde el origen si existe, o infinito en caso contrario; `P[v]` será el origen si existe esa arista, o quedará sin padre; `S[origen] = true` y los demás vértices estarán inicialmente en `false`. En cada una de las iteraciones restantes se seleccionará mediante un recorrido lineal el vértice no escogido con menor `D`; se marcará en `S` y se relajarán sus aristas salientes hacia vértices no escogidos. Si el mínimo provisional es infinito, se termina porque el resto son inalcanzables. Finalmente se reconstruye el camino siguiendo `P` desde el destino hasta el origen. No se utilizará una cola de prioridad ni un heap: seguiremos la implementación clásica con selección lineal que presenta el profesor. Con listas de adyacencia, esta versión cuesta `O(|V|² + |E|)`, que se simplifica a `O(|V|²)`.
 
 - El camino incluye origen y destino.
 - Si origen y destino existen y son iguales, devuelve camino de un vértice y coste 0.
 - Si no hay camino o algún identificador no es válido, devuelve `encontrado = false`, camino vacío y coste `std::nullopt`.
-- La selección del vértice con menor distancia se hará recorriendo los identificadores internos en orden ascendente; en igualdad se conserva el primero encontrado. La relajación solo actualiza cuando la nueva distancia es estrictamente menor, como en el pseudocódigo de los apuntes.
+- La selección del vértice con menor distancia se hará recorriendo los identificadores internos en orden ascendente; en igualdad se conserva el primero encontrado. La relajación solo actualiza cuando la nueva distancia es estrictamente menor, como en el pseudocódigo del profesor.
 - El algoritmo calcula las distancias desde el origen a todos los vértices alcanzables y después reconstruye el camino al destino, siguiendo el enfoque SSSP de los apuntes.
 
 ### 8.5. P4 — Comparación de canciones mediante Jaccard
@@ -411,19 +421,26 @@ La implementación de los algoritmos de grafos debe seguir lo máximo posible lo
 
 ### 12.1. Representación del grafo
 
-La estructura será un vector de vértices, cada uno con su lista de aristas salientes. Conceptualmente corresponde al array de listas de adyacencia de los apuntes: la lista del vértice `v` contiene las aristas que salen de `v`. Se mantiene el recorrido de vecinos salientes del grafo dirigido.
+La diapositiva 23 presenta la representación mediante un array de listas de adyacencia; la diapositiva 24 extiende la idea a grafos etiquetados. Nuestra estructura `std::vector<Vertice>` con un `std::vector<Arista>` de salientes por vértice es la adaptación directa a C++ de ese modelo. La etiqueta de cada arista contiene las estadísticas del proyecto (frecuencia y cobertura), mientras que Dijkstra calcula el peso probabilístico a partir de ellas.
+
+El TAD de las diapositivas 17 y 18 enumera construcción, inserción, borrado, consulta de aristas e iteradores. ChordGraph construye internamente sus vértices y aristas a partir de las canciones y ofrece consulta de aristas e iteración de adyacentes salientes. No se implementa borrado ni un índice de aristas entrantes porque el grafo se construye una vez y las funcionalidades del proyecto no los necesitan. Esta reducción de interfaz queda justificada por el uso concreto del TAD.
 
 ### 12.2. BFS
 
-Se seguirá el algoritmo de recorrido en anchura de las diapositivas 22–24: cola FIFO, array de visitados, marcar el vértice al descubrirlo y recorrer sus vecinos salientes. Para el problema del proyecto se añade el array de padres/predecesores, necesario para reconstruir el camino mínimo en número de aristas. No se sustituirá BFS por otro algoritmo.
+Se seguirá la búsqueda primero en anchura del apartado 4.3.1.2, diapositivas 33–37: cola FIFO, marcar un vértice al descubrirlo y recorrer sus adyacentes. La diapositiva 37 propone construir explícitamente el bosque mediante un array `marca` que representa tanto si el vértice está visitado como su padre. Adoptaremos ese esquema para reconstruir el camino solicitado. No se sustituirá BFS por otro algoritmo.
 
 ### 12.3. Dijkstra
 
-Se seguirá la versión clásica de las diapositivas 49–51 con arrays de distancias provisionales `D`, padres `P` y visitados `T`; selección del menor `D` mediante recorrido lineal de los vértices; y relajación de cada vecino saliente no visitado. No se utilizará inicialmente la versión optimizada con cola de prioridad, aunque los apuntes la mencionen como mejora posible.
+Se seguirá el algoritmo de caminos mínimos desde un origen del apartado 4.3.3.1, diapositivas 53–61. Usaremos los arrays `D`, `P` y `S`; inicializaremos `D` con los costes directos desde el origen, `P` con el origen para los vecinos directos y `S` con el origen ya escogido; seleccionaremos linealmente el candidato no escogido de menor distancia y relajaremos sus adyacentes. El camino se reconstruye siguiendo `P`, como muestran las diapositivas 56–59. No se utilizará una cola de prioridad.
 
-El coste específico de ChordGraph se obtiene de las frecuencias del corpus mediante `-log(P(B|A))`. Como `P(B|A)` puede valer 1 cuando existe un único sucesor observado, el coste puede ser 0. Los apuntes presentan Dijkstra para pesos positivos; aquí se admite este caso límite de peso cero. No hay pesos negativos y Dijkstra sigue siendo correcto para pesos no negativos. No se sumará una constante artificial al coste porque cambiaría el significado probabilístico del camino.
+El coste específico de ChordGraph se obtiene de las frecuencias mediante `-log(P(B|A))`. La diapositiva 54 indica pesos positivos. En nuestro modelo el coste puede ser cero cuando `P(B|A) = 1`, por ejemplo si un vértice solo tiene un sucesor observado. Mantendremos la fórmula natural y admitiremos ese caso: el algoritmo de Dijkstra sigue siendo correcto con pesos no negativos, aunque es una extensión del supuesto de positividad estricta de la diapositiva. No hay costes negativos y no se sumará una constante artificial porque modificaría el significado probabilístico. La complejidad de la versión con selección lineal y listas de adyacencia será `O(|V|² + |E|) = O(|V|²)`, como resume la diapositiva 61.
 
 ### 12.4. Operaciones específicas del proyecto
 
 La consulta de sucesores, la búsqueda de progresiones reales y la comparación Jaccard son operaciones diseñadas para ChordGraph, no pseudocódigos de recorrido del Tema 4. Se apoyarán en la representación de listas de adyacencia y en las secuencias originales, sin reemplazar BFS ni Dijkstra.
 
+
+
+### 12.5. Prioridad de las fuentes docentes
+
+En caso de discrepancia entre explicaciones o notaciones, prevalecerá el PowerPoint del profesor del grupo. Para este contrato, las referencias utilizadas son: TAD y operaciones elementales (diapositivas 17–18), listas de adyacencia (23–25), BFS y marcas/padres (33–37) y Dijkstra (53–61). El PDF del otro grupo es material complementario, no una especificación con prioridad.

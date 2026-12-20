@@ -8,8 +8,8 @@
 
 namespace chordgraph {
 
-// BFS: cola FIFO + visitados, siguiendo el recorrido en anchura del Tema 4.
-// Se mantiene el padre de cada vértice descubierto para reconstruir el camino.
+// BFS (BPA): cola FIFO y array marca que codifica visitado y padre,
+// siguiendo el bosque de expansión de la diapositiva 37 del Tema 4.
 struct ResultadoBFS {
     bool encontrado;
     std::vector<IdAcorde> camino;
@@ -22,8 +22,8 @@ ResultadoBFS buscarCaminoBFS(
     IdAcorde destino
 );
 
-// Dijkstra clásico del Tema 4: arrays de distancias, padres y visitados;
-// selección lineal del mínimo no visitado y relajación de aristas salientes.
+// Dijkstra clásico del Tema 4: arrays D, P y S; inicialización con costes
+// directos desde el origen, selección lineal y relajación de aristas salientes.
 // No se usa cola de prioridad en esta versión.
 struct ResultadoDijkstra {
     bool encontrado;

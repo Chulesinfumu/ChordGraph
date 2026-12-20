@@ -46,6 +46,7 @@ public:
     std::optional<IdAcorde> buscarAcorde(const std::string& etiqueta) const;
 
     const Vertice* obtenerVertice(IdAcorde id) const;
+    const Arista* obtenerArista(IdAcorde origen, IdAcorde destino) const;
     const Cancion* obtenerCancion(IdCancion id) const;
 
     std::size_t frecuenciaSalienteTotal(IdAcorde origen) const;
