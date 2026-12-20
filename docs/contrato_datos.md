@@ -238,7 +238,14 @@ ResultadoBFS buscarCaminoBFS(
 );
 ```
 
-El camino incluye origen y destino. BFS minimiza el número de aristas, no la frecuencia ni la probabilidad.
+El camino incluye origen y destino. BFS minimiza el número de aristas, no la frecuencia ni la probabilidad. Su implementación seguirá el recorrido en anchura de los apuntes (cola FIFO y array de visitados), añadiendo un array de padres para poder reconstruir el camino solicitado.
+
+Esquema de implementación:
+1. Inicializar `visitado` a `false` y `padre` sin predecesor.
+2. Marcar el origen como visitado e introducirlo en una cola FIFO.
+3. Mientras la cola no esté vacía, extraer el primer vértice y recorrer sus aristas salientes.
+4. Cada destino no visitado se marca al descubrirlo, se registra su padre y se introduce en la cola.
+5. Al terminar el recorrido alcanzable, reconstruir el camino desde el destino siguiendo `padre` hasta el origen.
 
 - Si origen y destino existen y son iguales, devuelve `encontrado = true`, camino con ese único vértice y 0 transiciones.
 - Si no existe un camino o alguno de los identificadores no es válido, devuelve `encontrado = false`, camino vacío y 0 transiciones.
@@ -297,12 +304,15 @@ P(B | A) = frecuencia(A, B) / frecuenciaSalienteTotal(A)
 coste(A, B) = -log(P(B | A))
 ```
 
-Dijkstra minimiza la suma de esos costes. Cada coste es finito y no negativo. El resultado representa el modelo probabilístico de primer orden del grafo agregado; no garantiza que el camino completo aparezca en una canción real.
+Dijkstra minimiza la suma de esos costes. El resultado representa el modelo probabilístico de primer orden del grafo agregado; no garantiza que el camino completo aparezca en una canción real.
+
+**Implementación siguiendo los apuntes:** se utilizarán los arrays `D` (distancias provisionales), `P` (padres) y `T` (visitados). Se inicializará `D` a infinito, salvo `D[origen] = 0`; `P` sin padre, salvo `P[origen] = origen`; y `T` a `false`. En cada iteración se seleccionará mediante un recorrido de los vértices el no visitado con menor `D`, se marcará en `T` y se relajarán sus aristas salientes hacia vértices no visitados. Si la menor distancia restante es infinita, se termina porque los demás vértices son inalcanzables. Finalmente se reconstruye el camino siguiendo `P` desde el destino hasta el origen. No se utilizará una cola de prioridad ni un heap en esta primera implementación: seguiremos la versión clásica presentada en las diapositivas 49–51. La complejidad será `O(|V|² + |E|)`, que en el análisis de los apuntes se expresa como `O(|V|²)` para listas de adyacencia.
 
 - El camino incluye origen y destino.
 - Si origen y destino existen y son iguales, devuelve camino de un vértice y coste 0.
 - Si no hay camino o algún identificador no es válido, devuelve `encontrado = false`, camino vacío y coste `std::nullopt`.
-- Para empates se mantendrá un criterio determinista basado en el orden lexicográfico de los destinos y el orden de extracción de la cola de prioridad.
+- La selección del vértice con menor distancia se hará recorriendo los identificadores internos en orden ascendente; en igualdad se conserva el primero encontrado. La relajación solo actualiza cuando la nueva distancia es estrictamente menor, como en el pseudocódigo de los apuntes.
+- El algoritmo calcula las distancias desde el origen a todos los vértices alcanzables y después reconstruye el camino al destino, siguiendo el enfoque SSSP de los apuntes.
 
 ### 8.5. P4 — Comparación de canciones mediante Jaccard
 
@@ -393,3 +403,27 @@ La API se reflejará en las cabeceras públicas de `include/chordgraph/`:
 - `algoritmos.hpp`: BFS y Dijkstra.
 
 Manuel mantiene la estructura central y el cargador (#1). Noemí implementa las operaciones que tiene asignadas utilizando estas interfaces y pruebas sintéticas. La existencia de este contrato permite desarrollar los módulos en paralelo; no exige revisión cruzada de cada cambio.
+
+
+## 12. Correspondencia con los algoritmos del Tema 4
+
+La implementación de los algoritmos de grafos debe seguir lo máximo posible los pseudocódigos y estructuras explicados en los apuntes **Tema 4: Grafos**. Las ampliaciones necesarias para las consultas concretas del proyecto se mantendrán pequeñas y explícitas.
+
+### 12.1. Representación del grafo
+
+La estructura será un vector de vértices, cada uno con su lista de aristas salientes. Conceptualmente corresponde al array de listas de adyacencia de los apuntes: la lista del vértice `v` contiene las aristas que salen de `v`. Se mantiene el recorrido de vecinos salientes del grafo dirigido.
+
+### 12.2. BFS
+
+Se seguirá el algoritmo de recorrido en anchura de las diapositivas 22–24: cola FIFO, array de visitados, marcar el vértice al descubrirlo y recorrer sus vecinos salientes. Para el problema del proyecto se añade el array de padres/predecesores, necesario para reconstruir el camino mínimo en número de aristas. No se sustituirá BFS por otro algoritmo.
+
+### 12.3. Dijkstra
+
+Se seguirá la versión clásica de las diapositivas 49–51 con arrays de distancias provisionales `D`, padres `P` y visitados `T`; selección del menor `D` mediante recorrido lineal de los vértices; y relajación de cada vecino saliente no visitado. No se utilizará inicialmente la versión optimizada con cola de prioridad, aunque los apuntes la mencionen como mejora posible.
+
+El coste específico de ChordGraph se obtiene de las frecuencias del corpus mediante `-log(P(B|A))`. Como `P(B|A)` puede valer 1 cuando existe un único sucesor observado, el coste puede ser 0. Los apuntes presentan Dijkstra para pesos positivos; aquí se admite este caso límite de peso cero. No hay pesos negativos y Dijkstra sigue siendo correcto para pesos no negativos. No se sumará una constante artificial al coste porque cambiaría el significado probabilístico del camino.
+
+### 12.4. Operaciones específicas del proyecto
+
+La consulta de sucesores, la búsqueda de progresiones reales y la comparación Jaccard son operaciones diseñadas para ChordGraph, no pseudocódigos de recorrido del Tema 4. Se apoyarán en la representación de listas de adyacencia y en las secuencias originales, sin reemplazar BFS ni Dijkstra.
+
