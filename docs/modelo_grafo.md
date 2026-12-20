@@ -1,6 +1,5 @@
-# Modelo de datos y del grafo
+# Modelo del grafo
 
-La especificación técnica única y vigente se encuentra en [contrato_datos.md](contrato_datos.md).
+La especificación vigente está en [contrato_datos.md](contrato_datos.md). Ese documento define los vértices, las aristas, las frecuencias, la cobertura, las listas de adyacencia y la API C++.
 
-Ese documento define el formato TSV, los tipos conceptuales, la construcción del grafo, el significado de frecuencia y cobertura y las firmas de la API C++17. Para evitar mantener dos versiones de las mismas decisiones, este archivo se conserva únicamente como punto de entrada y no duplica la especificación.
-
+Se mantiene un único documento como referencia para evitar que las reglas del modelo aparezcan duplicadas y puedan quedar desactualizadas.

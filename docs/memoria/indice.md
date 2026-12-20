@@ -1,25 +1,20 @@
 # Índice provisional de la memoria
 
 1. Introducción y objetivos.
-2. Descripción del problema y motivación musical.
-3. Fuentes de datos, licencias y preparación del corpus.
-4. Modelo de datos y representación del grafo.
-5. Diseño e implementación C++.
+2. Problema y motivación.
+3. Dataset y preparación de los datos.
+4. Modelo y representación del grafo.
+5. Implementación C++:
    - Estructura del grafo.
-   - Consulta de sucesores.
+   - Sucesores.
    - BFS y Dijkstra.
-   - Búsqueda de progresiones reales.
+   - Búsqueda de progresiones.
    - Comparación de canciones.
-6. Scripts auxiliares Python.
-   - Preprocesamiento.
-   - Automatización experimental.
-   - Análisis y visualización.
-7. Pruebas y validación.
-8. Experimentación y resultados.
-9. Reproducibilidad y guía de ejecución.
-10. Conclusiones y posibles ampliaciones.
-11. Reparto del trabajo.
-12. Uso de herramientas de IA.
-13. Referencias y anexos.
+6. Pruebas.
+7. Experimentos y resultados.
+8. Conclusiones.
+9. Reparto del trabajo.
+10. Uso de herramientas de IA.
+11. Referencias y anexos.
 
-El índice se ajustará a la plantilla y a las indicaciones definitivas de la asignatura.
+Se ajustará a la plantilla y a las indicaciones definitivas de la asignatura.

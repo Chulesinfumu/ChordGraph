@@ -1,40 +1,41 @@
-# Fuentes de datos: evaluación pendiente
+# Fuente de datos
 
-La selección final del corpus se hará tras inspeccionar estructura, cobertura, metadatos, licencia y facilidad de reproducción. No se debe descargar ni redistribuir un corpus completo antes de revisar sus condiciones.
+## Corpus elegido: Chordonomicon
 
-## Candidatas para inspección
+Utilizaremos **Chordonomicon: A Dataset of 666,000 Chord Progressions**.
 
-- **Chordonomicon:** candidata a corpus amplio de transcripciones armónicas.
-- **ChoCo (Chord Corpus):** candidata con anotaciones de acordes y fuentes heterogéneas.
-- **Isophonics:** candidata con anotaciones de canciones y metadatos asociados.
-- **Chordify CASD:** candidata adicional que requiere revisar con detalle acceso, cobertura y condiciones de uso.
+- [Dataset en Hugging Face](https://huggingface.co/datasets/ailsntua/Chordonomicon)
+- [Repositorio de los autores](https://github.com/spyroskantarelis/chordonomicon)
+- [Artículo](https://arxiv.org/abs/2410.22046)
 
-Estas candidatas no están todavía validadas ni seleccionadas. La descripción definitiva se basará en documentación oficial de cada fuente y en una muestra real.
+El dataset está publicado bajo licencia **CC BY-NC 4.0**. En la memoria indicaremos la fuente, la licencia y las transformaciones realizadas. La licencia del código del repositorio de los autores no sustituye a la del dataset.
 
-## Trabajo de inspección y preparación
+## Campos que utilizaremos
 
-La inspección inicial se repartirá entre ambos para que los dos participen en la evaluación del dataset. La selección final se hará conjuntamente.
+Del CSV original solo necesitamos:
 
-- Manuel será responsable de evaluar inicialmente Chordonomicon e Isophonics y de crear herramientas Python para perfilar la calidad del corpus y sus metadatos (issue #13).
-- Noemí será responsable de evaluar inicialmente ChoCo y Chordify CASD y de desarrollar el pipeline Python que extrae, limpia, normaliza y exporta las secuencias (issue #4).
-- Ambos compararán los resultados y validarán el corpus elegido, las reglas de normalización y el formato de intercambio (issue #3).
+- `id`: identificador de la canción.
+- `chords`: secuencia de acordes y marcadores de sección.
+- `main_genre`: género principal, si está disponible.
+- `decade`: década, si está disponible.
 
-La distribución de fuentes es una división inicial para avanzar en paralelo, no una selección anticipada del dataset definitivo.
+No necesitamos recuperar títulos ni nombres de artistas.
 
-## Ficha que debe completarse para cada fuente
+## Preparación
 
-| Campo | Qué registrar |
-|---|---|
-| Nombre y URL oficial | Identificar claramente el recurso |
-| Versión y fecha | Versión exacta descargada o consultada |
-| Licencia y restricciones | Uso académico, redistribución, atribución |
-| Tamaño | Canciones, anotaciones y formato |
-| Representación | Cómo aparecen acordes, tiempos y secuencias |
-| Metadatos | Género, año, artista u otros campos disponibles |
-| Calidad | Valores ausentes, inconsistencias y duplicados |
-| Transformación | Filtros y normalización aplicados |
-| Reproducción | Instrucciones y muestra pequeña permitida |
+Prepararemos una muestra manejable y reproducible. El tratamiento será el mínimo necesario:
 
-## Política de datos del repositorio
+1. Descargar el CSV original.
+2. Seleccionar las canciones que utilizaremos.
+3. Separar las secuencias por sus marcadores de sección, conservando el orden.
+4. Mantener los acordes tal como aparecen y los metadatos disponibles.
+5. Exportar las secciones al TSV que leerá C++.
 
-No se incluirán datos protegidos o de gran tamaño sin autorización. El repositorio podrá contener scripts de descarga/procesamiento, referencias a las fuentes y muestras pequeñas cuando su licencia lo permita. Los ficheros locales de corpus y resultados generados están excluidos por `.gitignore`.
+El formato exacto está definido en [contrato_datos.md](contrato_datos.md). No se construirá un pipeline general de procesamiento: bastará con un script pequeño que realice estos pasos y permita repetir la conversión.
+
+## Reparto
+
+- **Manuel (#13):** revisar la presencia de género y década y obtener estadísticas básicas que ayuden a escoger la muestra.
+- **Noemí (#4):** preparar la muestra y convertirla al TSV acordado.
+
+El CSV original no se incorporará al repositorio. Los datos de trabajo se mantendrán localmente; cualquier muestra que se quiera compartir se revisará antes para comprobar que su uso está permitido.
