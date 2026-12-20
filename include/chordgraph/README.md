@@ -1,3 +1,10 @@
-# Interfaces públicas
+# Interfaces públicas C++
 
-Aquí se ubicarán las cabeceras C++ de ChordGraph (grafo, estructuras de datos, cargador, algoritmos y consultas). Las interfaces se acordarán con el contrato de datos y se mantendrán independientes de los detalles de los scripts Python.
+Las cabeceras públicas de ChordGraph se rigen por [el contrato de datos y API](../../docs/contrato_datos.md).
+
+- `grafo.hpp`: tipos de canción, sección, vértice, arista y clase `Grafo`.
+- `cargador.hpp`: lectura del TSV.
+- `consultas.hpp`: sucesores, búsqueda de progresiones y comparación Jaccard.
+- `algoritmos.hpp`: BFS y Dijkstra.
+
+Las cabeceras fijan firmas y tipos compartidos. Las implementaciones se incorporan en los módulos correspondientes; no se deben cambiar las firmas de forma unilateral.

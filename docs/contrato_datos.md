@@ -1,154 +1,393 @@
-# Contrato de datos de ChordGraph
+# Contrato de datos y API pública de ChordGraph
 
-**Estado:** decisiones conceptuales acordadas; formato físico de intercambio pendiente de concretar en la API de entrada.
+**Versión:** 1.0  
+**Estándar:** C++17  
+**Estado:** contrato acordado para comenzar la implementación paralela de los algoritmos.
 
-Este documento es la referencia común para interpretar el corpus y representar las canciones en ChordGraph. Las implementaciones de Python y C++ deben respetar estas reglas. Si se propone cambiar alguna, debe actualizarse aquí y coordinarse entre ambos integrantes.
+Este es el documento técnico de referencia para Manuel, Noemí y sus herramientas de desarrollo. El cargador, el grafo y los algoritmos deben respetar estas reglas. Si una implementación descubre un caso del corpus incompatible con ellas, debe documentarlo y acordar el cambio antes de introducir una interpretación distinta.
 
-## 1. Fuente de datos
+## 1. Fuente de datos y alcance
 
-El corpus principal elegido es **Chordonomicon: A Dataset of 666,000 Chord Progressions**.
+El corpus principal es **Chordonomicon: A Dataset of 666,000 Chord Progressions**.
 
-- Repositorio del proyecto y herramientas: https://github.com/spyroskantarelis/chordonomicon
-- Dataset publicado: https://huggingface.co/datasets/ailsntua/Chordonomicon
+- Dataset: https://huggingface.co/datasets/ailsntua/Chordonomicon
+- Repositorio y herramientas: https://github.com/spyroskantarelis/chordonomicon
 - Artículo: https://arxiv.org/abs/2410.22046
 
-La versión consultada en Hugging Face contiene aproximadamente 680.000 registros. El fichero original no se incorporará completo al repositorio de ChordGraph. Se documentará cómo obtenerlo y cómo generar nuestra muestra de trabajo mediante un script reproducible.
+Utilizaremos una muestra reproducible del corpus, no necesariamente todos sus registros. El CSV original no se incorporará completo al repositorio.
 
-La licencia indicada para el dataset es **CC BY-NC 4.0**. Debemos atribuir la fuente, indicar las modificaciones realizadas y respetar la restricción de uso no comercial. La licencia Apache 2.0 del repositorio de código original no debe confundirse con la licencia del dataset.
+El dataset está publicado bajo **CC BY-NC 4.0**. Hay que atribuir la fuente, indicar las modificaciones y respetar la condición de uso no comercial. La licencia Apache 2.0 del código del repositorio original no sustituye la licencia del dataset.
 
-## 2. Campos que utilizaremos
+## 2. Campos de origen
 
-Del CSV de origen conservaremos estos campos:
+Del CSV original solo necesitamos:
 
-| Campo | Uso en ChordGraph |
+| Campo | Tratamiento |
 |---|---|
-| `id` | Identificador estable de la canción dentro del corpus. |
-| `chords` | Secuencia textual de acordes con marcadores de sección. Es la fuente de la estructura musical. |
-| `main_genre` | Género principal, si está disponible. |
-| `decade` | Década de publicación, si está disponible. |
+| `id` | Identificador estable de la canción. |
+| `chords` | Secuencia de acordes y marcadores de sección. Se transforma al formato de intercambio. |
+| `main_genre` | Género principal, opcional. |
+| `decade` | Década, opcional; se convierte a entero. |
 
-No utilizaremos inicialmente `genres`, `release_date`, `rock_genre`, `artist_id`, `spotify_song_id` ni `spotify_artist_id`. No disponemos de títulos de canciones ni de nombres reales de artistas en el conjunto publicado y no los inventaremos.
+No utilizaremos inicialmente `genres`, `release_date`, `rock_genre`, `artist_id`, `spotify_song_id` ni `spotify_artist_id`. El dataset publicado no proporciona los títulos de las canciones ni los nombres reales de los artistas.
 
-Los metadatos de género y década son incompletos. Una canción sin estos valores sigue siendo válida para construir el grafo y participar en los análisis generales. Solo se excluirá de un experimento concreto cuando ese experimento requiera el metadato ausente.
+La ausencia de género o década no invalida una canción ni impide incorporarla al grafo. Solo se excluirá de los experimentos que necesiten el metadato ausente.
 
-## 3. Modelo conceptual de canción y sección
+## 3. Formato de intercambio: TSV
 
-Cada canción conserva su identificador, los metadatos disponibles y una lista ordenada de secciones.
+El fichero que leerá C++ será un **TSV UTF-8**, con una fila por sección. El CSV de Chordonomicon es el origen; el preprocesamiento lo convierte a este formato sencillo para evitar un parser CSV complejo en C++.
 
-Representación conceptual en C++:
+El encabezado debe ser exactamente:
+
+```text
+song_id    main_genre    decade    section_index    section_label    chords
+```
+
+Los campos están separados por tabuladores reales. Cada fila contiene:
+
+| Campo | Tipo | Significado |
+|---|---|---|
+| `song_id` | entero de 64 bits | Identificador original de la canción. |
+| `main_genre` | texto o vacío | Género principal. Vacío significa desconocido. |
+| `decade` | entero o vacío | Década, por ejemplo `2000`. Vacío significa desconocida. |
+| `section_index` | entero no negativo | Orden de la sección dentro de la canción, empezando en 0. |
+| `section_label` | texto | Etiqueta sin los signos angulares, por ejemplo `verse_1`. |
+| `chords` | secuencia de tokens | Acordes separados por espacios. Se conserva el orden original. |
+
+### 3.1. Reglas de serialización
+
+1. Todas las filas de una canción deben aparecer juntas y en el orden de la canción.
+2. `section_index` empieza en 0 y aumenta de uno en uno para cada canción.
+3. Los metadatos de una canción se repiten en todas sus filas y deben ser iguales.
+4. Los campos opcionales ausentes se escriben vacíos; no se usarán textos como `null`, `unknown` o `N/A`.
+5. Las etiquetas de sección se escriben sin `<` ni `>`: por ejemplo, `<chorus_2>` se convierte en `chorus_2`.
+6. Una canción sin marcadores se representa con una única sección llamada `sin_etiqueta`.
+7. Los acordes se separan por espacios. Cada token se conserva tal como aparece en la fuente; no se eliminan barras, sufijos ni diferencias de mayúsculas.
+8. No se permiten tabuladores ni saltos de línea dentro de un campo. No se usan comillas ni reglas de escape.
+9. Se permiten secciones sin acordes: su campo `chords` queda vacío y la sección se conserva, aunque no genere aristas.
+
+Ejemplo de fichero:
+
+```tsv
+song_id	main_genre	decade	section_index	section_label	chords
+101	pop	2000	0	intro_1	C G
+101	pop	2000	1	verse_1	Am F
+102	rock	1990	0	verse_1	C G
+103			0	sin_etiqueta	G Am G F
+```
+
+### 3.2. Cargador C++
+
+La función de carga acordada es:
 
 ```cpp
+bool cargarCancionesTSV(
+    const std::string& ruta,
+    std::vector<Cancion>& canciones,
+    std::string& error
+);
+```
+
+- Devuelve `true` si todo el fichero se ha leído y validado.
+- Devuelve `false` si hay un error; `error` describe el problema e indica la línea cuando sea posible.
+- Ante un error, no modifica el contenido previo de `canciones`.
+- Rechaza encabezados o filas con un número de campos incorrecto, identificadores o índices inválidos, filas de una misma canción no contiguas, índices de sección no consecutivos o metadatos diferentes entre filas de una misma canción.
+- El género vacío se convierte en `std::nullopt`; la década vacía también. Una década no vacía debe representar un entero válido.
+
+El parser divide `chords` por espacios en blanco y conserva cada token literalmente.
+
+## 4. Modelo de datos C++
+
+Los tipos conceptuales acordados son:
+
+```cpp
+using IdAcorde = std::size_t;
+using IdCancion = std::int64_t;
+
 struct Seccion {
-    string etiqueta;
-    vector<string> acordes;
+    std::string etiqueta;
+    std::vector<std::string> acordes;
 };
 
 struct Cancion {
-    int id;
-    optional<string> generoPrincipal;
-    optional<int> decada;
-    vector<Seccion> secciones;
+    IdCancion id;
+    std::optional<std::string> generoPrincipal;
+    std::optional<int> decada;
+    std::vector<Seccion> secciones;
+};
+
+struct Arista {
+    IdAcorde destino;
+    std::size_t frecuencia;
+    std::size_t cobertura;
+};
+
+struct Vertice {
+    IdAcorde id;
+    std::string acorde;
+    std::vector<Arista> salientes;
 };
 ```
 
-Este fragmento expresa el modelo conceptual, no fija todavía los nombres definitivos de los tipos ni la API pública.
+La canción conserva las etiquetas de acordes originales en sus secciones. El grafo asigna a cada etiqueta un `IdAcorde` interno para construir las listas de adyacencia y ejecutar los algoritmos.
 
-### 3.1. Etiquetas y orden de las secciones
+Los identificadores internos de acorde se asignan al encontrar por primera vez cada etiqueta, recorriendo canciones, secciones y acordes en el orden del fichero. Solo son válidos dentro de la instancia del grafo: no se guardan en el TSV ni se consideran identificadores persistentes.
 
-Los marcadores del campo `chords` identifican secciones y apariciones, por ejemplo:
+## 5. Representación y normalización de acordes
 
-- `<intro_1>`
-- `<verse_1>`
-- `<verse_2>`
-- `<chorus_1>`
-- `<bridge_1>`
-- `<solo_1>`
-- `<outro_1>`
+Cada vértice representa un **acorde completo**, no solo su fundamental.
 
-Se conservará la etiqueta completa de cada aparición. No se agruparán todas las estrofas o todos los estribillos en una única sección.
+- Se mantienen diferenciados acordes como `C`, `Cmin`, `C7`, `Cmaj7` y `Cadd9`.
+- Se mantienen diferenciadas las inversiones: `G`, `G/B` y `G/D`.
+- Se conserva inicialmente la notación de Chordonomicon.
+- No se convierten acordes a otra notación ni se agrupan por fundamental.
+- Solo se unificarán variantes de escritura si se comprueba que representan exactamente el mismo acorde. No se fusionarán automáticamente acordes enarmónicos.
 
-Las secciones se almacenarán en el mismo orden en el que aparecen en el campo original `chords`. No se reordenarán por tipo ni por número.
+Para construir el grafo, la etiqueta completa se trata como una cadena opaca. No hace falta analizar teoría musical para identificar un vértice o una transición.
 
-### 3.2. Canciones sin marcadores de sección
+## 6. Construcción y estadísticas del grafo
 
-Si una canción no contiene marcadores, no se descartará. Toda su secuencia se representará como una única sección con la etiqueta reservada `sin_etiqueta`.
+El grafo es **dirigido** y utiliza **listas de adyacencia**.
 
-### 3.3. Fronteras entre secciones
-
-Las transiciones del grafo se construirán únicamente entre acordes consecutivos de una misma sección.
-
-**No se creará una arista entre el último acorde de una sección y el primero de la siguiente.** Por tanto, las fronteras entre secciones actúan como límites de secuencia.
-
-Esta regla se aplicará tanto al cálculo de frecuencia como al de cobertura de las transiciones.
-
-## 4. Representación de los acordes
-
-Cada acorde completo será una entidad diferenciada y, en el grafo, corresponderá a un vértice.
-
-Se conservarán las diferencias entre calidades y extensiones. Por ejemplo, `C`, `Cmin`, `C7`, `Cmaj7` y `Cadd9` no se fusionarán por compartir fundamental.
-
-También se conservarán las inversiones como acordes diferentes. Por ejemplo, `G`, `G/B` y `G/D` serán etiquetas distintas.
-
-Inicialmente mantendremos la notación de acordes proporcionada por Chordonomicon. No convertiremos el corpus a otra notación ni reduciremos los acordes a sus fundamentales.
-
-Solo se podrán unificar variantes de escritura cuando se haya comprobado que representan exactamente el mismo acorde. No se fusionarán automáticamente acordes enarmónicos ni acordes musicalmente distintos.
-
-Para el grafo, la etiqueta completa se tratará como una cadena (`string`). No es necesario interpretar musicalmente cada símbolo para identificar vértices y construir transiciones.
-
-## 5. Construcción conceptual del grafo
-
-- **Vértices:** acordes completos distintos presentes en las secuencias.
-- **Aristas:** transiciones dirigidas entre dos acordes consecutivos dentro de una misma sección.
-- **Frecuencia:** número total de apariciones de una transición en el corpus.
+- **Vértice:** una etiqueta de acorde distinta.
+- **Arista:** transición dirigida entre dos acordes consecutivos dentro de una misma sección.
+- **Frecuencia:** número total de veces que aparece esa transición en el corpus.
 - **Cobertura:** número de canciones distintas que contienen esa transición al menos una vez.
 
-Si una transición aparece varias veces en una canción, todas sus apariciones cuentan para la frecuencia, pero esa canción solo cuenta una vez para la cobertura.
+Reglas de agregación:
 
-Las secuencias originales por canción y sección deben conservarse. No se puede concluir que una progresión completa aparece en una canción únicamente porque todas sus aristas estén presentes en el grafo agregado: podrían proceder de canciones o secciones diferentes.
+1. Cada pareja ordenada `A → B` tiene como máximo una arista en la lista de adyacencia de `A`.
+2. Cada aparición consecutiva de `A → B` incrementa la frecuencia, aunque se repita en la misma canción o sección.
+3. La cobertura se incrementa como máximo una vez por canción para cada pareja `A → B`, aunque aparezca varias veces o en secciones distintas de esa canción.
+4. Nunca se crea una transición entre el último acorde de una sección y el primero de la siguiente.
+5. No se presupone que `A → B` implique `B → A`.
+6. Si dos acordes consecutivos iguales aparecen en la entrada, se conserva la transición propia `A → A`; el cargador no elimina repeticiones.
 
-## 6. Metadatos ausentes y conversiones
+Las secuencias originales se conservan para consultas que necesitan comprobar que una progresión aparece realmente en una canción. Un camino del grafo agregado no demuestra que la secuencia completa exista en una canción: sus aristas podrían proceder de canciones o secciones diferentes.
 
-- Un campo `main_genre` vacío se interpretará como género desconocido, no como una categoría de género.
-- Un campo `decade` vacío se interpretará como década desconocida.
-- Los valores de década del CSV, que pueden aparecer como números con parte decimal (por ejemplo, `2000.0`), se convertirán a enteros cuando sean válidos.
-- No se asignarán valores por inferencia ni se descartarán canciones por carecer de metadatos.
-- El identificador `id` debe conservar su identidad y no se reutilizará para otra canción.
+## 7. API pública del grafo
 
-## 7. Ejemplo de interpretación
+La clase `Grafo` ofrece acceso de solo lectura. Los algoritmos no modifican las canciones, vértices ni aristas.
 
-Entrada de ejemplo en el campo `chords`:
+Interfaz acordada:
 
-```text
-<intro_1> C G
-<verse_1> Am F C G
-<chorus_1> F G C
+```cpp
+class Grafo {
+public:
+    explicit Grafo(const std::vector<Cancion>& canciones);
+
+    const std::vector<Vertice>& obtenerVertices() const;
+    const std::vector<Cancion>& obtenerCanciones() const;
+
+    std::optional<IdAcorde> buscarAcorde(
+        const std::string& etiqueta
+    ) const;
+
+    const Vertice* obtenerVertice(IdAcorde id) const;
+    const Cancion* obtenerCancion(IdCancion id) const;
+
+    std::size_t frecuenciaSalienteTotal(IdAcorde origen) const;
+};
 ```
 
-Interpretación:
+Comportamiento:
 
-- Sección `intro_1`: `C → G`
-- Sección `verse_1`: `Am → F → C → G`
-- Sección `chorus_1`: `F → G → C`
+- `buscarAcorde` devuelve el identificador interno o `std::nullopt` si no existe.
+- `obtenerVertice` y `obtenerCancion` devuelven un puntero constante o `nullptr` si el identificador no existe.
+- `frecuenciaSalienteTotal` suma las frecuencias de todas las aristas salientes del vértice; devuelve 0 si no existe.
+- `Vertice::salientes` contiene las aristas dirigidas del vértice.
+- Los vectores devueltos son referencias constantes. No se permite modificar el grafo a través de la API.
+- El constructor rechaza identificadores de canción duplicados o etiquetas de acorde vacías mediante `std::invalid_argument`.
 
-Se contabilizan las transiciones internas de cada sección. No se contabilizan `G → Am` entre introducción y estrofa ni `G → F` entre estrofa y estribillo.
+Las aristas salientes se almacenarán ordenadas por etiqueta de acorde destino, en orden lexicográfico, para que los recorridos sean reproducibles.
 
-## 8. Preparación de la muestra y reproducibilidad
+## 8. API de consultas y algoritmos
 
-El CSV original se mantendrá fuera del repositorio por su tamaño. El repositorio contendrá:
+Las operaciones se implementarán como funciones C++ que reciben `const Grafo&`. Los tipos de resultado y las firmas siguientes son el contrato para los issues de algoritmos y consultas.
 
-- un script que genere la muestra a partir del fichero original;
-- la muestra definitiva utilizada por el proyecto, si su tamaño y las condiciones de la licencia lo permiten;
-- instrucciones para descargar la fuente, ejecutar el script y reproducir la muestra;
-- la procedencia, licencia y criterios de selección de los registros.
+### 8.1. P1 — Sucesores frecuentes
 
-La muestra provisional de 1.000 filas se ha utilizado para inspeccionar el formato y detectar casos límite. No se considera automáticamente la muestra experimental definitiva. La selección definitiva deberá ser reproducible y procurar variedad suficiente para los experimentos por género y década.
+```cpp
+struct SucesorFrecuente {
+    IdAcorde destino;
+    std::size_t frecuencia;
+    std::size_t cobertura;
+};
 
-## 9. Decisiones aún pendientes
+std::vector<SucesorFrecuente> consultarSucesores(
+    const Grafo& grafo,
+    IdAcorde origen
+);
+```
 
-Este documento cierra la interpretación de los datos y el modelo conceptual. No fija todavía:
+Devuelve solo sucesores directos. Orden: frecuencia descendente; en empate, etiqueta del acorde destino en orden lexicográfico. Si el origen no existe o no tiene sucesores, devuelve un vector vacío.
 
-- el formato físico intermedio que producirá el preprocesamiento y leerá el cargador C++;
-- los nombres definitivos de las clases, estructuras, métodos y firmas de la API pública;
-- el tratamiento detallado de cualquier token excepcional que aparezca al inspeccionar el corpus completo.
+### 8.2. BFS — Camino con mínimo número de transiciones
 
-Estas cuestiones se concretarán en el contrato de entrada y la API pública del grafo. Cualquier decisión nueva deberá ser compatible con las reglas ya establecidas en este documento o justificar explícitamente su modificación.
+```cpp
+struct ResultadoBFS {
+    bool encontrado;
+    std::vector<IdAcorde> camino;
+    std::size_t numeroTransiciones;
+};
+
+ResultadoBFS buscarCaminoBFS(
+    const Grafo& grafo,
+    IdAcorde origen,
+    IdAcorde destino
+);
+```
+
+El camino incluye origen y destino. BFS minimiza el número de aristas, no la frecuencia ni la probabilidad.
+
+- Si origen y destino existen y son iguales, devuelve `encontrado = true`, camino con ese único vértice y 0 transiciones.
+- Si no existe un camino o alguno de los identificadores no es válido, devuelve `encontrado = false`, camino vacío y 0 transiciones.
+- Ante varios caminos mínimos, el orden lexicográfico de las aristas salientes proporciona un desempate reproducible.
+
+### 8.3. P3 — Búsqueda de progresiones en canciones reales
+
+```cpp
+struct CoincidenciaProgresion {
+    IdCancion cancionId;
+    std::string etiquetaSeccion;
+    std::size_t posicion;
+};
+
+struct ResultadoBusquedaProgresion {
+    std::vector<CoincidenciaProgresion> coincidencias;
+    std::size_t numeroApariciones;
+    std::size_t cancionesDistintas;
+};
+
+ResultadoBusquedaProgresion buscarProgresion(
+    const Grafo& grafo,
+    const std::vector<std::string>& progresion
+);
+```
+
+- La coincidencia debe ser exacta, consecutiva y en el mismo orden.
+- La búsqueda se realiza dentro de cada sección; nunca atraviesa fronteras entre secciones.
+- `posicion` es el índice del primer acorde de la coincidencia dentro de la sección, empezando en 0.
+- Se permiten coincidencias solapadas.
+- `numeroApariciones` cuenta todas las coincidencias, incluso varias dentro de la misma canción.
+- `cancionesDistintas` cuenta los identificadores de canción diferentes que contienen al menos una coincidencia.
+- Una progresión con menos de dos acordes devuelve un resultado vacío.
+- Las coincidencias se devuelven en orden de canción, sección y posición de aparición.
+
+### 8.4. Dijkstra — Camino de menor coste probabilístico
+
+```cpp
+struct ResultadoDijkstra {
+    bool encontrado;
+    std::vector<IdAcorde> camino;
+    std::optional<double> costeTotal;
+};
+
+ResultadoDijkstra buscarCaminoDijkstra(
+    const Grafo& grafo,
+    IdAcorde origen,
+    IdAcorde destino
+);
+```
+
+Para cada arista existente `A → B`:
+
+```text
+P(B | A) = frecuencia(A, B) / frecuenciaSalienteTotal(A)
+coste(A, B) = -log(P(B | A))
+```
+
+Dijkstra minimiza la suma de esos costes. Cada coste es finito y no negativo. El resultado representa el modelo probabilístico de primer orden del grafo agregado; no garantiza que el camino completo aparezca en una canción real.
+
+- El camino incluye origen y destino.
+- Si origen y destino existen y son iguales, devuelve camino de un vértice y coste 0.
+- Si no hay camino o algún identificador no es válido, devuelve `encontrado = false`, camino vacío y coste `std::nullopt`.
+- Para empates se mantendrá un criterio determinista basado en el orden lexicográfico de los destinos y el orden de extracción de la cola de prioridad.
+
+### 8.5. P4 — Comparación de canciones mediante Jaccard
+
+```cpp
+struct Transicion {
+    IdAcorde origen;
+    IdAcorde destino;
+};
+
+struct ResultadoComparacionCanciones {
+    std::vector<Transicion> comunes;
+    std::vector<Transicion> exclusivasPrimera;
+    std::vector<Transicion> exclusivasSegunda;
+    double jaccard;
+};
+
+std::optional<ResultadoComparacionCanciones> compararCanciones(
+    const Grafo& grafo,
+    IdCancion primera,
+    IdCancion segunda
+);
+```
+
+Para cada canción se construye el conjunto de parejas dirigidas que aparecen consecutivamente dentro de sus secciones. Una transición repetida en la misma canción cuenta una sola vez para esta comparación.
+
+- `comunes`: transiciones presentes en ambas canciones.
+- `exclusivasPrimera`: transiciones presentes solo en la primera.
+- `exclusivasSegunda`: transiciones presentes solo en la segunda.
+- `jaccard = |comunes| / |unión de transiciones|`.
+- Si ninguna canción tiene transiciones, ambos conjuntos son vacíos y se define Jaccard como **1.0** (conjuntos idénticos).
+- Si solo uno de los conjuntos está vacío, Jaccard es 0.
+- Si alguna canción no existe, la función devuelve `std::nullopt`.
+- Las listas se devuelven ordenadas por etiqueta del acorde origen y, después, por la etiqueta del acorde destino.
+
+Jaccard compara conjuntos de transiciones dirigidas; no mide por sí solo si dos progresiones completas tienen el mismo orden.
+
+## 9. Ejemplo sintético con resultados esperados
+
+Este ejemplo sirve para desarrollar y probar el cargador, el grafo y los algoritmos sin depender del corpus real.
+
+```tsv
+song_id	main_genre	decade	section_index	section_label	chords
+101	pop	2000	0	intro_1	C G
+101	pop	2000	1	verse_1	Am F
+102	rock	1990	0	verse_1	C G
+103			0	sin_etiqueta	G Am G F
+```
+
+### 9.1. Aristas agregadas esperadas
+
+| Transición | Frecuencia | Cobertura |
+|---|---:|---:|
+| C → G | 2 | 2 |
+| Am → F | 1 | 1 |
+| G → Am | 1 | 1 |
+| Am → G | 1 | 1 |
+| G → F | 1 | 1 |
+
+No se cuenta una transición `G → Am` entre `intro_1` y `verse_1` de la canción 101. La única aparición de esa arista procede de la canción 103.
+
+### 9.2. Resultados esperados de las operaciones
+
+- **P1, sucesores de C:** un resultado, G, con frecuencia 2 y cobertura 2.
+- **P3, progresión C–G–Am:** 0 apariciones. Aunque el grafo agregado contiene C → G y G → Am, la progresión completa no aparece en ninguna sección de una canción.
+- **P3, progresión G–Am:** 1 aparición, canción 103, sección `sin_etiqueta`, posición 0.
+- **BFS, de C a F:** camino C → G → F, con 2 transiciones.
+- **P4, comparación de canciones 101 y 102:** la primera tiene {C → G, Am → F}; la segunda {C → G}. Común = {C → G}; exclusiva de 101 = {Am → F}; exclusiva de 102 = vacío; Jaccard = 1/2 = 0,5.
+
+## 10. Criterios de implementación y límites
+
+- Núcleo, cargador, consultas y algoritmos se implementan en C++17.
+- Python solo prepara el TSV, automatiza ejecuciones o genera representaciones; no sustituye la lógica de grafos.
+- Las pruebas principales deben usar grafos y canciones sintéticos con resultados calculables a mano.
+- No se requiere interpretar semánticamente los acordes, consultar Spotify, identificar artistas ni recuperar títulos.
+- No se implementa todavía un modelo alternativo que fusione fundamentales, calidades o inversiones.
+- No se crean aristas entre secciones y no se infieren progresiones reales a partir del grafo agregado.
+- La selección y tamaño de la muestra experimental definitiva se documentarán aparte; este contrato no fija un número de canciones.
+
+## 11. Organización de cabeceras
+
+La API se reflejará en las cabeceras públicas de `include/chordgraph/`:
+
+- `grafo.hpp`: tipos `Cancion`, `Seccion`, `Vertice`, `Arista` y clase `Grafo`.
+- `cargador.hpp`: función `cargarCancionesTSV`.
+- `consultas.hpp`: sucesores, búsqueda de progresiones y comparación de canciones.
+- `algoritmos.hpp`: BFS y Dijkstra.
+
+Manuel mantiene la estructura central y el cargador (#1). Noemí implementa las operaciones que tiene asignadas utilizando estas interfaces y pruebas sintéticas. La existencia de este contrato permite desarrollar los módulos en paralelo; no exige revisión cruzada de cada cambio.

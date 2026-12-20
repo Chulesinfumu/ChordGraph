@@ -10,13 +10,13 @@ El objetivo principal es diseñar, implementar y comprender una estructura de gr
 
 ## Modelo
 
-- **Vértices:** acordes musicales normalizados.
-- **Aristas dirigidas:** transiciones entre acordes consecutivos.
+- **Vértices:** acordes musicales completos.
+- **Aristas dirigidas:** transiciones entre acordes consecutivos dentro de una sección.
 - **Frecuencia:** número total de apariciones de una transición.
 - **Cobertura:** número de canciones distintas que contienen esa transición.
-- **Secuencias originales:** se conservan aparte para comprobar progresiones reales.
+- **Secuencias originales:** se conservan por canción y sección para comprobar progresiones reales.
 
-El grafo agregado permite analizar patrones del corpus. Un camino del grafo no implica necesariamente que la progresión completa aparezca en una canción concreta.
+La especificación de entrada, estructuras y API C++ está en el [contrato de datos y API pública](docs/contrato_datos.md). El grafo agregado permite analizar patrones del corpus, pero un camino del grafo no implica que la progresión completa aparezca en una canción concreta.
 
 ## Problemas principales
 
@@ -68,7 +68,7 @@ make
 make test
 ```
 
-Consulta [la hoja de ruta y orden de issues](docs/hoja_de_ruta.md), [la arquitectura](docs/arquitectura.md), [los primeros pasos](docs/primeros_pasos.md) y [el reparto](docs/reparto_trabajo.md).
+Consulta [la hoja de ruta y orden de issues](docs/hoja_de_ruta.md), [el contrato de datos y API](docs/contrato_datos.md), [la arquitectura](docs/arquitectura.md), [los primeros pasos](docs/primeros_pasos.md) y [el reparto](docs/reparto_trabajo.md).
 
 ## Organización
 
@@ -80,7 +80,7 @@ Se documentarán la fuente, versión, licencia, transformaciones esenciales, par
 
 ## Estado
 
-**Fase inicial: organización y diseño.** Los algoritmos y funcionalidades aún no están implementados.
+**Fase de implementación inicial.** El contrato de datos y la API ya están definidos; los algoritmos y funcionalidades aún están pendientes de implementación.
 
 ## Referencias
 

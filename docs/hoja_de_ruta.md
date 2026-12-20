@@ -6,7 +6,7 @@ Esta es la secuencia oficial de trabajo de ChordGraph. Los números de issue de 
 
 | Orden | Issue | Tarea | Responsable | ¿Se puede hacer en paralelo? |
 |---|---|---|---|---|
-| 1 | [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de entrada y API pública del grafo | Manuel y Noemí | No: es la base común |
+| 1 | [#3](https://github.com/Chulesinfumu/ChordGraph/issues/3) | Contrato de entrada y API pública del grafo (**completado**) | Manuel y Noemí | Base común ya fijada |
 | 2A | [#1](https://github.com/Chulesinfumu/ChordGraph/issues/1) | Grafo dirigido, API C++ y cargador | Manuel | Sí, tras #3 |
 | 2B | [#4](https://github.com/Chulesinfumu/ChordGraph/issues/4) | Muestra del corpus y normalización mínima | Noemí | Sí, tras #3 |
 | 2C | [#13](https://github.com/Chulesinfumu/ChordGraph/issues/13) | Inspección y metadatos básicos | Manuel | Sí, tras #3; en paralelo con #4 |
@@ -20,22 +20,22 @@ Esta es la secuencia oficial de trabajo de ChordGraph. Los números de issue de 
 | 6 | [#11](https://github.com/Chulesinfumu/ChordGraph/issues/11) | Experimentos y análisis de resultados | Manuel y Noemí, con partes diferenciadas | Después de #10 y #9 |
 | 7 | [#12](https://github.com/Chulesinfumu/ChordGraph/issues/12) | Documentación final y memoria | Manuel y Noemí, con partes diferenciadas | Se prepara durante el proyecto y se cierra al final |
 
-## Fase 1 — Acordar la base común
+## Fase 1 — Acordar la base común (**completada**)
 
-**Issue #3: contrato de entrada y API pública.**
+**Issue #3: contrato de entrada y API pública.** El contrato está documentado en [docs/contrato_datos.md](contrato_datos.md), y las firmas están reflejadas en las cabeceras de `include/chordgraph/`.
 
-Antes de implementar componentes que se conectan, hay que definir dos cosas pequeñas:
-1. El formato de entrada: identificador de canción, secuencia ordenada de acordes y metadatos mínimos.
-2. La API C++: cómo consultar vértices, aristas salientes, frecuencia, cobertura y secuencias originales.
+Se han fijado estas dos cosas:
+1. El formato de entrada TSV, con una fila por sección y metadatos opcionales.
+2. La API C++ para consultar vértices, aristas salientes, frecuencia, cobertura y secuencias originales.
 
-El objetivo no es diseñar todos los detalles por adelantado, sino fijar el contrato mínimo que permita que cada uno trabaje por separado.
+El contrato incluye un caso sintético con resultados esperados para desarrollar y probar los módulos en paralelo.
 
 ## Fase 2 — Grafo y datos en paralelo
 
-Una vez acordado #3, se puede avanzar en tres tareas independientes:
+Con #3 cerrado, se puede avanzar en tres tareas independientes:
 
 - **Manuel (#1):** implementa el grafo y el cargador en C++. Debe publicar pronto la cabecera/API para que Noemí no tenga que esperar al final del cargador.
-- **Noemí (#4):** prepara una muestra manejable del corpus y convierte las secuencias al formato acordado. Se permite asistencia de IA y herramientas existentes; no hay que construir un pipeline general.
+- **Noemí (#4):** prepara una muestra manejable de Chordonomicon y convierte las secuencias al TSV acordado. Se permite asistencia de IA y herramientas existentes; no hay que construir un pipeline general.
 - **Manuel (#13):** inspecciona metadatos básicos y prepara la información por canción. Es un análisis auxiliar y acotado, no un proyecto de ingeniería de datos.
 
 Los issues #4 y #13 se pueden desarrollar en paralelo. Se seleccionará una muestra real manejable y se comprobará manualmente; no es necesario integrar cuatro corpus completos.

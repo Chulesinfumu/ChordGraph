@@ -36,25 +36,25 @@ No queremos convertir la práctica en un proyecto de ingeniería de datos. Se el
 
 ### Noemí — secuencias y normalización (#4)
 
-- Evaluar inicialmente ChoCo y Chordify CASD.
-- Extraer una muestra de secuencias de acordes del corpus finalmente elegido.
-- Aplicar las reglas de normalización que se acuerden en #3.
-- Convertir las secuencias a un formato de entrada sencillo para C++.
+- Extraer una muestra manejable de Chordonomicon.
+- Separar las secuencias por marcadores de sección, preservando el orden.
+- Aplicar las reglas cerradas en el contrato: acordes completos como etiquetas originales, sin fusionar calidades ni inversiones.
+- Generar el TSV definido en `docs/contrato_datos.md`.
 - Utilizar IA para ayudar con la conversión si resulta útil, comprobando siempre el resultado con ejemplos concretos.
 
 ### Decisiones compartidas sobre los datos (#3)
 
-- Escoger el corpus definitivo tras revisar las candidatas y sus condiciones de uso.
-- Acordar cómo se representa un acorde y qué metadatos mínimos se conservan.
-- Fijar un formato simple de intercambio entre el preprocesamiento y el programa C++.
-- Preparar una muestra pequeña que sirva para las pruebas.
+- Corpus seleccionado: Chordonomicon.
+- Modelo de canción, secciones y acordes acordado.
+- Formato TSV y API C++ definidos en `docs/contrato_datos.md` y en `include/chordgraph/`.
+- El issue #3 queda cerrado; ahora cada integrante puede desarrollar su tarea sobre ese contrato.
 
 La preparación se dará por terminada cuando tengamos datos correctos y suficientes para probar el grafo. No se exigirá un pipeline sofisticado, una base de datos compleja ni automatizaciones innecesarias.
 
 ## Cómo evitar bloqueos entre tareas
 
-- El issue #3 fija desde el principio el formato mínimo de entrada y la interfaz pública que utilizarán los módulos.
-- Manuel publicará pronto la cabecera/API del grafo en #1. Noemí podrá implementar sus algoritmos contra esa interfaz y contra grafos sintéticos sin esperar a que esté terminado el cargador o el dataset real.
+- El issue #3 ya ha fijado el formato mínimo y la interfaz pública en el contrato y las cabeceras de `include/chordgraph/`.
+- Manuel implementa las cabeceras y el cargador en #1. Noemí puede desarrollar sus algoritmos utilizando esas firmas y los casos sintéticos, sin esperar al dataset definitivo.
 - Cada responsable puede crear sus propios casos de prueba sintéticos y desarrollar su módulo de forma independiente.
 - Los módulos se integrarán cuando estén listos; las dependencias serán de interfaz y formato, no de revisiones o aprobaciones personales.
 
