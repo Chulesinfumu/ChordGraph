@@ -34,7 +34,7 @@ El contrato incluye un caso sintético con resultados esperados para desarrollar
 
 Con #3 cerrado, se puede avanzar en tres tareas independientes:
 
-- **Manuel (#1):** implementa el grafo y el cargador en C++. Debe publicar pronto la cabecera/API para que Noemí no tenga que esperar al final del cargador.
+- **Manuel (#1):** implementa el grafo y el cargador en C++ sobre las cabeceras contractuales ya publicadas, sin esperar a que Noemí termine la muestra.
 - **Noemí (#4):** prepara una muestra manejable de Chordonomicon y convierte las secuencias al TSV acordado. Se permite asistencia de IA y herramientas existentes; no hay que construir un pipeline general.
 - **Manuel (#13):** inspecciona metadatos básicos y prepara la información por canción. Es un análisis auxiliar y acotado, no un proyecto de ingeniería de datos.
 

@@ -39,8 +39,8 @@ El fichero que leerá C++ será un **TSV UTF-8**, con una fila por sección. El 
 
 El encabezado debe ser exactamente:
 
-```text
-song_id    main_genre    decade    section_index    section_label    chords
+```tsv
+song_id	main_genre	decade	section_index	section_label	chords
 ```
 
 Los campos están separados por tabuladores reales. Cada fila contiene:
@@ -350,6 +350,8 @@ song_id	main_genre	decade	section_index	section_label	chords
 102	rock	1990	0	verse_1	C G
 103			0	sin_etiqueta	G Am G F
 ```
+
+Fichero disponible para pruebas: [tests/fixtures/contrato_minimo.tsv](../tests/fixtures/contrato_minimo.tsv).
 
 ### 9.1. Aristas agregadas esperadas
 

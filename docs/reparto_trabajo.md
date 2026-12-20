@@ -24,20 +24,20 @@ Cada uno tiene tres bloques de C++. Manuel se ocupa de la estructura común y BF
 
 ## Preparación del dataset: trabajo auxiliar y acotado
 
-No queremos convertir la práctica en un proyecto de ingeniería de datos. Se elegirá un corpus manejable y se utilizarán herramientas existentes y asistencia de IA para entender sus formatos y preparar los ficheros. Solo se escribirán scripts pequeños cuando sean necesarios para repetir la conversión o los filtros.
+No queremos convertir la práctica en un proyecto de ingeniería de datos. El corpus elegido es Chordonomicon. Se utilizarán herramientas existentes y asistencia de IA para preparar una muestra reproducible y manejable. Solo se escribirán scripts pequeños cuando sean necesarios para repetir la conversión o los filtros.
 
 ### Manuel — inspección y metadatos (#13)
 
-- Evaluar inicialmente Chordonomicon e Isophonics.
-- Registrar licencia, formato, tamaño y limitaciones.
-- Examinar los metadatos disponibles y generar estadísticas básicas.
+- Inspeccionar Chordonomicon, el corpus seleccionado.
+- Registrar versión, licencia, formato, tamaño y limitaciones.
+- Examinar la cobertura real de género y década y generar estadísticas básicas.
 - Preparar, si los datos lo permiten, una selección sencilla por género o periodo.
 - Mantener la relación entre identificador de canción y metadatos.
 
 ### Noemí — secuencias y normalización (#4)
 
-- Extraer una muestra manejable de Chordonomicon.
-- Separar las secuencias por marcadores de sección, preservando el orden.
+- Extraer una muestra manejable y reproducible de Chordonomicon.
+- Separar las secuencias por marcadores de sección, preservando el orden original y los índices de sección.
 - Aplicar las reglas cerradas en el contrato: acordes completos como etiquetas originales, sin fusionar calidades ni inversiones.
 - Generar el TSV definido en `docs/contrato_datos.md`.
 - Utilizar IA para ayudar con la conversión si resulta útil, comprobando siempre el resultado con ejemplos concretos.
