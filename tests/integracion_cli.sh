@@ -30,4 +30,21 @@ grep -Fq "Número de apariciones: 1" "$TMP_DIR/progresion.txt"
 "$BIN" "$DATOS" comparar 101 102 > "$TMP_DIR/comparacion.txt"
 grep -Fq "Índice de Jaccard: 0.5000" "$TMP_DIR/comparacion.txt"
 
+python3 "$ROOT_DIR/scripts/ejecutar_consulta.py" \
+    --salida "$TMP_DIR/consulta.json" "$DATOS" sucesores C \
+    > "$TMP_DIR/runner.txt"
+grep -Fq "G | frecuencia: 2 | cobertura: 2" "$TMP_DIR/runner.txt"
+python3 - "$TMP_DIR/consulta.json" <<'PY'
+import json
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as fichero:
+    resultado = json.load(fichero)
+
+assert resultado["consulta"] == "sucesores"
+assert resultado["argumentos"] == ["C"]
+assert resultado["codigo_salida"] == 0
+assert "G | frecuencia: 2 | cobertura: 2" in resultado["salida_estandar"]
+PY
+
 echo "Pruebas de integración CLI superadas."
