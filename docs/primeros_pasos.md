@@ -72,7 +72,7 @@ python3 scripts/ejecutar_consulta.py \
     tests/fixtures/contrato_minimo.tsv resumen
 ```
 
-Si se omite `--salida`, crea automáticamente un fichero con fecha y hora UTC dentro de `results/ejecuciones/`. Cada registro incluye la ruta del ejecutable y del TSV, la consulta, sus argumentos, el código de salida y las salidas estándar y de error.
+Si se omite `--salida`, crea automáticamente un fichero con fecha y hora UTC dentro de `results/ejecuciones/`. Cada registro incluye la ruta del ejecutable y del TSV, la huella SHA-256 del TSV, la consulta, sus argumentos, el código de salida y las salidas estándar y de error.
 
 También se puede seleccionar otro ejecutable con `--ejecutable`. El script solo utiliza la biblioteca estándar de Python 3; no requiere instalar paquetes adicionales.
 
