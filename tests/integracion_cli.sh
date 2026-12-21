@@ -51,6 +51,7 @@ with open(sys.argv[1], encoding="utf-8") as fichero:
 assert resultado["consulta"] == "sucesores"
 assert resultado["argumentos"] == ["C"]
 assert resultado["codigo_salida"] == 0
+assert len(resultado["sha256_datos"]) == 64
 assert "G | frecuencia: 2 | cobertura: 2" in resultado["salida_estandar"]
 PY
 
