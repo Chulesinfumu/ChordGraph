@@ -23,7 +23,7 @@ def construir_parser():
     parser.add_argument("datos", help="Fichero TSV de entrada.")
     parser.add_argument(
         "consulta",
-        choices=("sucesores", "bfs", "dijkstra", "progresion", "comparar"),
+        choices=("resumen", "sucesores", "bfs", "dijkstra", "progresion", "comparar"),
     )
     parser.add_argument(
         "argumentos",
