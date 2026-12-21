@@ -19,7 +19,8 @@ int main() {
         {106, std::nullopt, std::nullopt, {{"verse", {"A"}}}},
         {107, std::nullopt, std::nullopt, {{"intro", {"A"}}, {"verse", {"B"}}}},
         {108, std::nullopt, std::nullopt, {{"verse", {"Z", "A", "B"}}}},
-        {109, std::nullopt, std::nullopt, {{"verse", {"A", "Z", "B"}}}}
+        {109, std::nullopt, std::nullopt, {{"verse", {"A", "Z", "B"}}}},
+        {110, std::nullopt, std::nullopt, {{"verse", {"C", "G", "C", "G"}}}}
     };
 
     const Grafo grafo(canciones);
@@ -38,12 +39,19 @@ int main() {
     assert(parcial->comunes[0].origen == *transicionComun);
     assert(parcial->comunes[0].destino == *transicionDestino);
 
-    const auto identidad = compararCanciones(grafo, 101, 101);
+    const auto identidad = compararCanciones(grafo, 101, 110);
     assert(identidad.has_value());
     assert(identidad->jaccard == 1.0);
     assert(identidad->comunes.size() == 2);
     assert(identidad->exclusivasPrimera.empty());
     assert(identidad->exclusivasSegunda.empty());
+
+    const auto mismaCancion = compararCanciones(grafo, 101, 101);
+    assert(mismaCancion.has_value());
+    assert(mismaCancion->jaccard == 1.0);
+    assert(mismaCancion->comunes.size() == 2);
+    assert(mismaCancion->exclusivasPrimera.empty());
+    assert(mismaCancion->exclusivasSegunda.empty());
 
     const auto mismaMusica = compararCanciones(grafo, 101, 102);
     assert(mismaMusica.has_value());
