@@ -28,6 +28,7 @@ Para cada uso relevante:
 | Fecha | Herramienta | Tarea | Ayuda recibida | Uso final y verificación |
 |---|---|---|---|---|
 | 2026-12-21 | ChatGPT | Integración de la aplicación C++ | Borrador de interfaz CLI, prueba de integración y actualización de instrucciones | Se incorporó `src/main.cpp`, que conecta el cargador y las cuatro funcionalidades; se añadió una prueba CLI con el TSV sintético y se actualizó la documentación. La ejecución local de la compilación y de la suite queda pendiente de comprobar en el equipo del proyecto. |
+| 2026-12-21 | ChatGPT | Utilidades y verificación de experimentos | Lanzador JSON, resumen del grafo, recuento de metadatos y pruebas de integración | Se añadieron `scripts/ejecutar_consulta.py`, el comando `resumen` y recuentos en `scripts/visualizar_muestra.py`. Los registros guardan SHA-256 del TSV. GitHub Actions ejecutó `make test` con éxito sobre el TSV sintético, incluyendo la prueba del resumen de metadatos; queda validar con la muestra real. |
 | 2026-12-21 | ChatGPT | Borrador técnico de la memoria | Redacción inicial de los apartados basados en la documentación y el código del repositorio | Se incorporó `docs/memoria/borrador.md`. Es un borrador de trabajo: los datos reales, los resultados experimentales y las conclusiones están marcados como pendientes y los integrantes deben revisarlo y adaptarlo a las indicaciones del profesor. |
 
 ## Criterios
