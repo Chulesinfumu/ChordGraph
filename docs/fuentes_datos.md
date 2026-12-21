@@ -39,3 +39,33 @@ El formato exacto está definido en [contrato_datos.md](contrato_datos.md). No s
 - **Noemí (#4):** preparar la muestra y convertirla al TSV acordado.
 
 El CSV original no se incorporará al repositorio. Los datos de trabajo se mantendrán localmente; cualquier muestra que se quiera compartir se revisará antes para comprobar que su uso está permitido.
+
+## Muestra utilizada
+
+Se han seleccionado 3000 canciones de chordonomicon_v2.csv
+mediante un muestreo aleatorio con semilla 42.
+
+El fichero generado contiene 12625 secciones.
+
+| Metadato | Disponible | No disponible |
+|---|---:|---:|
+| Genero | 1557 | 1443 |
+| Decada | 1877 | 1123 |
+
+Se conservan las etiquetas originales de los acordes y su
+orden dentro de cada seccion.
+
+Se ha comprobado manualmente la conversion de las canciones
+503 y 1548. Tambien se ha repetido la generacion de la muestra
+y se ha comprobado que ambos ficheros son identicos.
+
+Para regenerar la muestra se utiliza:
+
+    python3 scripts/preparar_muestra.py data/raw/chordonomicon_v2.csv data/processed/muestra.tsv --cantidad 3000 --semilla 42
+
+SHA-256 del CSV original:
+
+9d2f4ccdc876a4e816712f128e4772b2af558c2a2923cce5be3a0364fbad9a8d
+
+La ausencia de metadatos en algunas canciones debera tenerse
+en cuenta en los experimentos por genero y decada.
