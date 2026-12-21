@@ -12,6 +12,13 @@ if [ ! -x "$BIN" ]; then
     exit 1
 fi
 
+"$BIN" "$DATOS" resumen > "$TMP_DIR/resumen.txt"
+grep -Fq "Canciones: 3" "$TMP_DIR/resumen.txt"
+grep -Fq "Secciones: 4" "$TMP_DIR/resumen.txt"
+grep -Fq "Acordes distintos: 4" "$TMP_DIR/resumen.txt"
+grep -Fq "Transiciones dirigidas distintas: 5" "$TMP_DIR/resumen.txt"
+grep -Fq "Apariciones de transiciones: 6" "$TMP_DIR/resumen.txt"
+
 "$BIN" "$DATOS" sucesores C > "$TMP_DIR/sucesores.txt"
 grep -Fq "G | frecuencia: 2 | cobertura: 2" "$TMP_DIR/sucesores.txt"
 
