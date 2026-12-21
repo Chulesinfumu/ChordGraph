@@ -88,7 +88,7 @@ Por tanto, casi la mitad de la muestra no se puede utilizar en comparaciones por
 
 ### Limitación pendiente de la inspección
 
-La documentación existente registra la cobertura total de los dos metadatos, pero no conserva las frecuencias de cada género ni de cada década dentro de la muestra. El script `scripts/preparar_muestra.py` ya calcula esos recuentos con `Counter` y los imprime al generar el TSV; no hace falta crear otro programa ni otro fichero de estadísticas.
+La documentación existente registra la cobertura total de los dos metadatos, pero no conserva las frecuencias de cada género ni de cada década dentro de la muestra. El script `scripts/preparar_muestra.py` calcula esos recuentos al generar el TSV. Además, `scripts/visualizar_muestra.py` lee el TSV ya preparado, imprime las distribuciones exactas por género y década y genera las gráficas en PDF; no hace falta crear otro fichero de estadísticas.
 
 El TSV de la muestra está excluido de Git y permanece en el equipo donde se preparó. Por ello, las frecuencias por categoría y década deberán copiarse del resultado de esa ejecución o recalcularse cuando se disponga del TSV. Hasta entonces no se fija una lista de géneros o décadas concretos para los experimentos, para no asumir una distribución que no se ha comprobado.
 
