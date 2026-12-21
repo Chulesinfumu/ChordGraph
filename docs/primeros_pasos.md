@@ -59,6 +59,20 @@ Ejemplos con el fichero sintético incluido en el repositorio:
 
 Los nombres de acordes deben escribirse exactamente como aparecen en el TSV. La progresión se indica pasando cada acorde como un argumento separado. Los identificadores de P4 son los identificadores originales de las canciones.
 
+## Guardar una consulta en JSON
+
+El script `scripts/ejecutar_consulta.py` ejecuta el mismo programa C++ y guarda los parámetros y la salida en un fichero JSON. No calcula nada del grafo en Python.
+
+```bash
+python3 scripts/ejecutar_consulta.py \
+    --salida results/ejecuciones/sucesores_C.json \
+    tests/fixtures/contrato_minimo.tsv sucesores C
+```
+
+Si se omite `--salida`, crea automáticamente un fichero con fecha y hora UTC dentro de `results/ejecuciones/`. Cada registro incluye la ruta del ejecutable y del TSV, la consulta, sus argumentos, el código de salida y las salidas estándar y de error.
+
+También se puede seleccionar otro ejecutable con `--ejecutable`. El script solo utiliza la biblioteca estándar de Python 3; no requiere instalar paquetes adicionales.
+
 Para utilizar la muestra real, sustituye la ruta del ejemplo por la ruta del TSV generado durante la preparación de Chordonomicon.
 
 ## Pruebas
