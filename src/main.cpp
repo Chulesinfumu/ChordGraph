@@ -97,14 +97,14 @@ int ejecutarResumen(
         }
     }
 
-    std::cout << "Canciones: " << grafo.obtenerCanciones().size() << '\\n'
-              << "Secciones: " << numeroSecciones << '\\n'
-              << "Acordes distintos: " << grafo.obtenerVertices().size() << '\\n'
-              << "Transiciones dirigidas distintas: " << numeroAristas << '\\n'
-              << "Apariciones de transiciones: " << apariciones << '\\n'
+    std::cout << "Canciones: " << grafo.obtenerCanciones().size() << '\n'
+              << "Secciones: " << numeroSecciones << '\n'
+              << "Acordes distintos: " << grafo.obtenerVertices().size() << '\n'
+              << "Transiciones dirigidas distintas: " << numeroAristas << '\n'
+              << "Apariciones de transiciones: " << apariciones << '\n'
               << "Tiempo de construcción del grafo (ms): "
               << std::fixed << std::setprecision(3)
-              << tiempoConstruccionMs << '\\n';
+              << tiempoConstruccionMs << '\n';
     return 0;
 }
 
