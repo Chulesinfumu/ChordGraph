@@ -27,7 +27,7 @@ Para cada uso relevante:
 
 | Fecha | Herramienta | Tarea | Ayuda recibida | Uso final y verificación |
 |---|---|---|---|---|
-| AAAA-MM-DD | Nombre | Descripción | Tipo de asistencia | Qué se incorporó y cómo se comprobó |
+| 2026-12-21 | ChatGPT | Integración de la aplicación C++ | Borrador de interfaz CLI, prueba de integración y actualización de instrucciones | Se incorporó `src/main.cpp`, que conecta el cargador y las cuatro funcionalidades; se añadió una prueba CLI con el TSV sintético y se actualizó la documentación. La ejecución local de la compilación y de la suite queda pendiente de comprobar en el equipo del proyecto. |
 
 ## Criterios
 
