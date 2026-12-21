@@ -1,6 +1,5 @@
 import csv
 from collections import Counter
-import matplotlib.pyplot as plt
 from pathlib import Path
 
 generos = Counter()
@@ -37,6 +36,12 @@ print(f"Canciones sin década: {decadas.get('Sin década', 0)}")
 print("Distribución por década:")
 for decada, cantidad in sorted(decadas.items()):
     print(f"  {decada}: {cantidad}")
+
+try:
+    import matplotlib.pyplot as plt
+except ImportError:
+    print("Matplotlib no está instalado; se muestran los recuentos, pero no se generan gráficas.")
+    raise SystemExit(0)
 
 # Creamos el directorio donde guardaremos las graficas
 Path("results/figures").mkdir(
