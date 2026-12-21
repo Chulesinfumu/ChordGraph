@@ -4,7 +4,7 @@ Esta carpeta contiene utilidades pequeñas para las tareas que no pertenecen a l
 
 - `preparar_muestra.py`: convierte una muestra reproducible de Chordonomicon al TSV del contrato.
 - `visualizar_muestra.py`: genera un resumen visual de los metadatos de la muestra.
-- `ejecutar_consulta.py`: ejecuta el programa C++ con una consulta y guarda sus parámetros y resultados en JSON.
+- `ejecutar_consulta.py`: ejecuta el programa C++ con una consulta o el resumen del grafo y guarda sus parámetros y resultados en JSON.
 
 ## Guardar una ejecución
 
@@ -12,8 +12,8 @@ Desde la raíz del repositorio:
 
 ```bash
 python3 scripts/ejecutar_consulta.py \
-    --salida results/ejecuciones/consulta.json \
-    data/processed/muestra.tsv sucesores C
+    --salida results/ejecuciones/resumen.json \
+    data/processed/muestra.tsv resumen
 ```
 
 Los argumentos posteriores a la consulta son los mismos que acepta `build/chordgraph`. Se puede omitir `--salida` para crear un nombre basado en la fecha y hora UTC.
