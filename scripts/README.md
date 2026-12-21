@@ -20,4 +20,14 @@ Los argumentos posteriores a la consulta son los mismos que acepta `build/chordg
 
 El registro JSON permite repetir la ejecución: guarda el TSV, el comando, los argumentos, el código de salida y la salida del programa. Los cálculos de grafos siguen realizándose exclusivamente en C++.
 
-Los scripts utilizan Python 3 y su biblioteca estándar salvo que se indique lo contrario. No se construye un framework de experimentación ni una segunda implementación del grafo.
+## Distribución de metadatos
+
+Con la muestra en `data/processed/muestra.tsv`, ejecutar:
+
+```bash
+python3 scripts/visualizar_muestra.py
+```
+
+El script imprime los recuentos de canciones por género y década y genera `results/figures/generos.pdf` y `results/figures/decadas.pdf`. Requiere Matplotlib; los demás scripts utilizan solo la biblioteca estándar de Python 3.
+
+No se construye un framework de experimentación ni una segunda implementación del grafo.
