@@ -3,7 +3,7 @@
 Esta carpeta contiene utilidades pequeñas para las tareas que no pertenecen a los algoritmos de grafos:
 
 - `preparar_muestra.py`: convierte una muestra reproducible de Chordonomicon al TSV del contrato.
-- `visualizar_muestra.py`: genera un resumen visual de los metadatos de la muestra.
+- `visualizar_muestra.py`: imprime los recuentos por género y década y genera las gráficas de distribución.
 - `ejecutar_consulta.py`: ejecuta el programa C++ con una consulta o el resumen del grafo y guarda sus parámetros y resultados en JSON.
 
 ## Guardar una ejecución
