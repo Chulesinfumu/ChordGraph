@@ -28,7 +28,7 @@ Seleccionar varios pares de acordes presentes en el grafo y alcanzables desde el
 - número de transiciones;
 - coste probabilístico calculado por Dijkstra.
 
-BFS minimiza el número de aristas; Dijkstra minimiza la suma de `-log(P(destino | origen)`. No se espera que produzcan siempre el mismo camino. Se anotarán los pares consultados para poder repetirlos.
+BFS minimiza el número de aristas; Dijkstra minimiza la suma de `-log(P(destino | origen))`. No se espera que produzcan siempre el mismo camino. Se anotarán los pares consultados para poder repetirlos.
 
 ### 2. Sucesores frecuentes
 
