@@ -2,6 +2,7 @@
 """Ejecuta una consulta de ChordGraph y guarda sus parámetros y salida en JSON."""
 
 import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -31,6 +32,14 @@ def construir_parser():
         help="Argumentos propios de la consulta.",
     )
     return parser
+
+
+def calcular_sha256(ruta):
+    huella = hashlib.sha256()
+    with ruta.open("rb") as fichero:
+        for bloque in iter(lambda: fichero.read(1024 * 1024), b""):
+            huella.update(bloque)
+    return huella.hexdigest()
 
 
 def main():
@@ -75,6 +84,7 @@ def main():
         "fecha_utc": marca_temporal,
         "ejecutable": str(ejecutable),
         "datos": str(datos),
+        "sha256_datos": calcular_sha256(datos),
         "consulta": args.consulta,
         "argumentos": args.argumentos,
         "comando": comando,
