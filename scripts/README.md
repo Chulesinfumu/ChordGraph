@@ -1,11 +1,23 @@
 # Scripts auxiliares
 
-Esta carpeta contendrá únicamente los scripts que resulten necesarios para:
-- convertir una muestra del corpus al formato de entrada de C++;
-- aplicar algún filtro sencillo de metadatos;
-- lanzar ejecuciones y guardar resultados;
-- generar tablas o figuras para la memoria.
+Esta carpeta contiene utilidades pequeñas para las tareas que no pertenecen a los algoritmos de grafos:
 
-Se priorizarán utilidades existentes y asistencia de IA para las conversiones de datos. No se construirá un framework de procesamiento Python ni se duplicarán en Python las estructuras, consultas o algoritmos de grafos.
+- `preparar_muestra.py`: convierte una muestra reproducible de Chordonomicon al TSV del contrato.
+- `visualizar_muestra.py`: genera un resumen visual de los metadatos de la muestra.
+- `ejecutar_consulta.py`: ejecuta el programa C++ con una consulta y guarda sus parámetros y resultados en JSON.
 
-Cada script deberá indicar su propósito, los argumentos y un ejemplo de ejecución.
+## Guardar una ejecución
+
+Desde la raíz del repositorio:
+
+```bash
+python3 scripts/ejecutar_consulta.py \
+    --salida results/ejecuciones/consulta.json \
+    data/processed/muestra.tsv sucesores C
+```
+
+Los argumentos posteriores a la consulta son los mismos que acepta `build/chordgraph`. Se puede omitir `--salida` para crear un nombre basado en la fecha y hora UTC.
+
+El registro JSON permite repetir la ejecución: guarda el TSV, el comando, los argumentos, el código de salida y la salida del programa. Los cálculos de grafos siguen realizándose exclusivamente en C++.
+
+Los scripts utilizan Python 3 y su biblioteca estándar salvo que se indique lo contrario. No se construye un framework de experimentación ni una segunda implementación del grafo.
