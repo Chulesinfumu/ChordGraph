@@ -10,7 +10,6 @@ namespace chordgraph {
 
 // BFS (BPA): cola FIFO y array marca que codifica visitado y padre,
 // siguiendo el bosque de expansión de la diapositiva 37 del Tema 4.
-// Minimiza el número de transiciones, no su frecuencia ni su probabilidad.
 struct ResultadoBFS {
     bool encontrado;
     std::vector<IdAcorde> camino;

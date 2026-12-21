@@ -35,3 +35,12 @@ echo "Pruebas del cargador superadas."
 
 "$BUILD_DIR/bfs_test"
 echo "Pruebas de BFS superadas."
+
+"$CXX" $CXXFLAGS -I"$ROOT_DIR/include" \
+    "$ROOT_DIR/src/grafo/grafo.cpp" \
+    "$ROOT_DIR/src/consultas/comparacion.cpp" \
+    "$ROOT_DIR/tests/cpp/comparacion_test.cpp" \
+    -o "$BUILD_DIR/comparacion_test"
+
+"$BUILD_DIR/comparacion_test"
+echo "Pruebas de comparación Jaccard superadas."
