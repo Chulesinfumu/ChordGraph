@@ -14,7 +14,6 @@ mkdir -p "$BUILD_DIR"
     -o "$BUILD_DIR/grafo_test"
 
 "$BUILD_DIR/grafo_test"
-
 echo "Pruebas del grafo superadas."
 
 "$CXX" $CXXFLAGS -I"$ROOT_DIR/include" \
@@ -26,5 +25,13 @@ echo "Pruebas del grafo superadas."
 "$BUILD_DIR/cargador_test" \
     "$ROOT_DIR/tests/fixtures/contrato_minimo.tsv" \
     "$BUILD_DIR"
-
 echo "Pruebas del cargador superadas."
+
+"$CXX" $CXXFLAGS -I"$ROOT_DIR/include" \
+    "$ROOT_DIR/src/grafo/grafo.cpp" \
+    "$ROOT_DIR/src/algoritmos/bfs.cpp" \
+    "$ROOT_DIR/tests/cpp/bfs_test.cpp" \
+    -o "$BUILD_DIR/bfs_test"
+
+"$BUILD_DIR/bfs_test"
+echo "Pruebas de BFS superadas."
