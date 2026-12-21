@@ -44,3 +44,7 @@ echo "Pruebas de BFS superadas."
 
 "$BUILD_DIR/comparacion_test"
 echo "Pruebas de comparación Jaccard superadas."
+
+"$ROOT_DIR/tests/run_noemi_tests.sh"
+make -C "$ROOT_DIR" all
+bash "$ROOT_DIR/tests/integracion_cli.sh"
