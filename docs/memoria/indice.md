@@ -17,4 +17,4 @@
 10. Uso de herramientas de IA.
 11. Referencias y anexos.
 
-Se ajustará a la plantilla y a las indicaciones definitivas de la asignatura.
+El [borrador técnico](borrador.md) desarrolla los apartados que ya se pueden documentar. Los experimentos reales y las conclusiones se completarán cuando esté disponible y validada la muestra definitiva. El documento se ajustará a la plantilla y a las indicaciones definitivas de la asignatura.
