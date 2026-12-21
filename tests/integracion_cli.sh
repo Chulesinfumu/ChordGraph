@@ -55,4 +55,16 @@ assert len(resultado["sha256_datos"]) == 64
 assert "G | frecuencia: 2 | cobertura: 2" in resultado["salida_estandar"]
 PY
 
+mkdir -p "$TMP_DIR/data/processed"
+cp "$DATOS" "$TMP_DIR/data/processed/muestra.tsv"
+(
+    cd "$TMP_DIR"
+    python3 "$ROOT_DIR/scripts/visualizar_muestra.py" > "$TMP_DIR/visualizador.txt"
+)
+grep -Fq "Canciones analizadas: 3" "$TMP_DIR/visualizador.txt"
+grep -Fq "Canciones con género: 2" "$TMP_DIR/visualizador.txt"
+grep -Fq "Canciones sin género: 1" "$TMP_DIR/visualizador.txt"
+grep -Fq "Canciones con década: 2" "$TMP_DIR/visualizador.txt"
+grep -Fq "Canciones sin década: 1" "$TMP_DIR/visualizador.txt"
+
 echo "Pruebas de integración CLI superadas."
