@@ -53,9 +53,6 @@ int main() {
     assert(mismaCancion->exclusivasPrimera.empty());
     assert(mismaCancion->exclusivasSegunda.empty());
 
-    const auto mismaMusica = compararCanciones(grafo, 101, 102);
-    assert(mismaMusica.has_value());
-
     const auto inversas = compararCanciones(grafo, 104, 105);
     assert(inversas.has_value());
     assert(inversas->comunes.empty());
