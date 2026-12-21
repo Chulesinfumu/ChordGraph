@@ -41,6 +41,9 @@ Todos los comandos reciben primero la ruta del fichero TSV:
 Ejemplos con el fichero sintético incluido en el repositorio:
 
 ```bash
+# Resumen: tamaño del grafo y tiempo de construcción
+./build/chordgraph tests/fixtures/contrato_minimo.tsv resumen
+
 # P1: sucesores frecuentes de C
 ./build/chordgraph tests/fixtures/contrato_minimo.tsv sucesores C
 
@@ -65,8 +68,8 @@ El script `scripts/ejecutar_consulta.py` ejecuta el mismo programa C++ y guarda 
 
 ```bash
 python3 scripts/ejecutar_consulta.py \
-    --salida results/ejecuciones/sucesores_C.json \
-    tests/fixtures/contrato_minimo.tsv sucesores C
+    --salida results/ejecuciones/resumen.json \
+    tests/fixtures/contrato_minimo.tsv resumen
 ```
 
 Si se omite `--salida`, crea automáticamente un fichero con fecha y hora UTC dentro de `results/ejecuciones/`. Cada registro incluye la ruta del ejecutable y del TSV, la consulta, sus argumentos, el código de salida y las salidas estándar y de error.
