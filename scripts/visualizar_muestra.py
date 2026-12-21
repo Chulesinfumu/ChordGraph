@@ -25,6 +25,19 @@ with open("data/processed/muestra.tsv",
             generos[genero] += 1
             decadas[decada] += 1
 
+print(f"Canciones analizadas: {len(canciones)}")
+print(f"Canciones con género: {sum(generos.values()) - generos.get('Sin género', 0)}")
+print(f"Canciones sin género: {generos.get('Sin género', 0)}")
+print("\\nDistribución por género:")
+for genero, cantidad in generos.most_common():
+    print(f"  {genero}: {cantidad}")
+
+print(f"\\nCanciones con década: {sum(decadas.values()) - decadas.get('Sin década', 0)}")
+print(f"Canciones sin década: {decadas.get('Sin década', 0)}")
+print("Distribución por década:")
+for decada, cantidad in sorted(decadas.items()):
+    print(f"  {decada}: {cantidad}")
+
 # Creamos el directorio donde guardaremos las graficas
 Path("results/figures").mkdir(
     parents=True, exist_ok=True
