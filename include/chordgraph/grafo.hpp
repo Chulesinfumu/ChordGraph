@@ -9,8 +9,8 @@
 
 namespace chordgraph {
 
-using IdAcorde = std::size_t;
-using IdCancion = std::int64_t;
+using IdAcorde = std::size_t; //Identificadores, utilizamos un número en vez de cadenas para identificar los vértices(acordes)
+using IdCancion = std::int64_t; //Con using creamos un alias de los tipos.
 
 struct Seccion {
     std::string etiqueta;
@@ -27,7 +27,7 @@ struct Cancion {
 struct Arista {
     IdAcorde destino;
     std::size_t frecuencia;
-    std::size_t cobertura;
+    std::size_t cobertura; //Número de cancionses diferentes donde aparece
 };
 
 struct Vertice {
@@ -38,7 +38,7 @@ struct Vertice {
 
 class Grafo {
 public:
-    explicit Grafo(const std::vector<Cancion>& canciones);
+    explicit Grafo(const std::vector<Cancion>& canciones); //Recibe una referencia constante a un vector de canciones
 
     const std::vector<Vertice>& obtenerVertices() const;
     const std::vector<Cancion>& obtenerCanciones() const;
@@ -49,13 +49,13 @@ public:
     const Arista* obtenerArista(IdAcorde origen, IdAcorde destino) const;
     const Cancion* obtenerCancion(IdCancion id) const;
 
-    std::size_t frecuenciaSalienteTotal(IdAcorde origen) const;
+    std::size_t frecuenciaSalienteTotal(IdAcorde origen) const;//Suma las frecuencias de todas las aristas que salen de un vértice
 
-private:
+private: //2 vectores que guardan los elementos y dos diccionarios para encontrarlos
     std::vector<Vertice> vertices_;
     std::vector<Cancion> canciones_;
-    std::unordered_map<std::string, IdAcorde> indiceAcordes_;
-    std::unordered_map<IdCancion, std::size_t> indiceCanciones_;
+    std::unordered_map<std::string, IdAcorde> indiceAcordes_; //Clave: nombre del acorde Valor:ID del acorde
+    std::unordered_map<IdCancion, std::size_t> indiceCanciones_; //Clave: identificador original de la canción Valor: posición de esa canción en el vector
 };
 
 } // namespace chordgraph
