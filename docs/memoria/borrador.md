@@ -110,7 +110,7 @@ El ejecutable `build/chordgraph` recibe la ruta del TSV y un comando. Los comand
 
 El comando `resumen` informa del número de canciones, secciones, acordes distintos, transiciones dirigidas distintas, apariciones de transiciones y tiempo de construcción del grafo.
 
-El script `scripts/ejecutar_consulta.py` permite guardar cada ejecución en JSON. Registra la fecha UTC, los datos utilizados, el comando y sus argumentos, el código de salida y las salidas estándar y de error. El script no realiza cálculos de grafos.
+El script `scripts/ejecutar_consulta.py` permite guardar cada ejecución en JSON. Registra la fecha UTC, la ruta y la huella SHA-256 del TSV utilizado, el comando y sus argumentos, el código de salida y las salidas estándar y de error. El script no realiza cálculos de grafos.
 
 ## 7. Pruebas
 
@@ -120,9 +120,9 @@ Las pruebas se ejecutan mediante:
 make test
 ```
 
-La suite incluye pruebas del grafo y el cargador TSV, BFS, Jaccard, las consultas implementadas por Noemí, Dijkstra, las pruebas Python de preparación de datos y comprobaciones de extremo a extremo de la interfaz de línea de comandos.
+La suite incluye pruebas del grafo y el cargador TSV, BFS, Jaccard, las consultas implementadas por Noemí, Dijkstra, las pruebas Python de preparación de datos, la comprobación sintáctica de los scripts auxiliares y comprobaciones de extremo a extremo de la interfaz de línea de comandos y del recuento de metadatos.
 
-La integración se ha ejecutado automáticamente mediante GitHub Actions sobre el fichero sintético `tests/fixtures/contrato_minimo.tsv`. La ejecución de CI correspondiente al commit `a59b23c7db683d304bee353f4a476d70655f5ffe` finalizó correctamente.
+La integración se ha ejecutado automáticamente mediante GitHub Actions sobre el fichero sintético `tests/fixtures/contrato_minimo.tsv`. La ejecución de CI correspondiente al commit `fc5033aedc2a6e66aa8bc9a3df497efe3fe8e9c7` finalizó correctamente.
 
 Esta verificación demuestra que el programa compila y que las operaciones funcionan conjuntamente sobre el ejemplo sintético. No sustituye a la validación con la muestra real de Chordonomicon, que permanece pendiente.
 
