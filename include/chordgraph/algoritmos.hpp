@@ -16,7 +16,7 @@ struct ResultadoBFS {
     std::size_t numeroTransiciones;
 };
 
-ResultadoBFS buscarCaminoBFS(
+ResultadoBFS buscarCaminoBFS( //Búsqueda primero en anchura, camino más corto etre dos acordes
     const Grafo& grafo,
     IdAcorde origen,
     IdAcorde destino
