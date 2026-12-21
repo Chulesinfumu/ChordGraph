@@ -1,15 +1,20 @@
 # Pruebas
 
-La prioridad de las pruebas es validar el núcleo C++.
-
-Las pruebas disponibles se ejecutan con:
+La suite se ejecuta desde la raíz del repositorio con:
 
 ```bash
 make test
 ```
 
-Por ahora, `tests/cpp/grafo_test.cpp` comprueba la construcción del grafo y sus consultas: vértices, aristas dirigidas, frecuencia, cobertura por canción, separación de secciones, acceso a canciones y validaciones básicas del constructor.
+Incluye:
 
-Se utilizarán grafos y secuencias pequeños, diseñados para que las respuestas se puedan calcular manualmente. A medida que se implementen los módulos se añadirán pruebas de BFS, Dijkstra, sucesores, progresiones y comparación Jaccard.
+- construcción del grafo y estadísticas de sus aristas;
+- validación del cargador TSV;
+- BFS y comparación Jaccard;
+- sucesores, progresiones reales y Dijkstra;
+- pruebas Python del script de preparación de la muestra;
+- prueba de extremo a extremo de los cinco comandos de la aplicación con `tests/fixtures/contrato_minimo.tsv`.
 
-Los scripts Python auxiliares tendrán comprobaciones puntuales de conversión y consistencia, no una suite de procesamiento extensa.
+Las pruebas C++ utilizan grafos y canciones pequeños, con resultados que se pueden calcular manualmente. La prueba de integración comprueba que el programa carga el TSV y ejecuta cada funcionalidad desde la línea de comandos.
+
+La muestra real de Chordonomicon se utilizará en una comprobación adicional cuando esté disponible. No se incluye en el repositorio.
