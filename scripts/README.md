@@ -28,6 +28,6 @@ Con la muestra en `data/processed/muestra.tsv`, ejecutar:
 python3 scripts/visualizar_muestra.py
 ```
 
-El script imprime los recuentos de canciones por género y década y genera `results/figures/generos.pdf` y `results/figures/decadas.pdf`. Requiere Matplotlib; los demás scripts utilizan solo la biblioteca estándar de Python 3.
+El script imprime los recuentos de canciones por género y década. Si Matplotlib está instalado, también genera `results/figures/generos.pdf` y `results/figures/decadas.pdf`; si no lo está, conserva los recuentos y omite las figuras. Los demás scripts utilizan solo la biblioteca estándar de Python 3.
 
 No se construye un framework de experimentación ni una segunda implementación del grafo.
