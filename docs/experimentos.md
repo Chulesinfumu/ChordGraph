@@ -16,7 +16,7 @@ python3 scripts/ejecutar_consulta.py \
     data/processed/muestra.tsv <consulta> <argumentos>
 ```
 
-El JSON conserva el comando, sus argumentos, la fecha UTC, el código de salida y la salida completa del programa.
+El JSON conserva el comando, sus argumentos, la fecha UTC, la ruta y la huella SHA-256 del TSV, el código de salida y la salida completa del programa.
 
 ## Comparaciones previstas
 
