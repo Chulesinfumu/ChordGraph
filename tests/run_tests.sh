@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD_DIR="$ROOT_DIR/build/tests"
-CXX="${CXX:-g++}"
-CXXFLAGS="${CXXFLAGS:--std=c++17 -Wall -Wextra -Wpedantic -O2}"
+CXX=g++
+CXXFLAGS="-std=c++17 -Wall -Wextra -Wpedantic -O2"
 
 mkdir -p "$BUILD_DIR"
 
@@ -14,4 +14,17 @@ mkdir -p "$BUILD_DIR"
     -o "$BUILD_DIR/grafo_test"
 
 "$BUILD_DIR/grafo_test"
+
 echo "Pruebas del grafo superadas."
+
+"$CXX" $CXXFLAGS -I"$ROOT_DIR/include" \
+    "$ROOT_DIR/src/grafo/grafo.cpp" \
+    "$ROOT_DIR/src/grafo/cargador.cpp" \
+    "$ROOT_DIR/tests/cpp/cargador_test.cpp" \
+    -o "$BUILD_DIR/cargador_test"
+
+"$BUILD_DIR/cargador_test" \
+    "$ROOT_DIR/tests/fixtures/contrato_minimo.tsv" \
+    "$BUILD_DIR"
+
+echo "Pruebas del cargador superadas."
