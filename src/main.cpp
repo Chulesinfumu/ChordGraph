@@ -4,6 +4,7 @@
 #include "chordgraph/grafo.hpp"
 
 #include <charconv>
+#include <chrono>
 #include <exception>
 #include <iomanip>
 #include <iostream>
@@ -17,6 +18,7 @@ namespace {
 void mostrarUso(const char* programa) {
     std::cerr
         << "Uso:\n"
+        << "  " << programa << " <datos.tsv> resumen\n"
         << "  " << programa << " <datos.tsv> sucesores <acorde>\n"
         << "  " << programa << " <datos.tsv> bfs <origen> <destino>\n"
         << "  " << programa << " <datos.tsv> dijkstra <origen> <destino>\n"
@@ -75,6 +77,35 @@ void imprimirTransiciones(
                   << " -> " << etiquetaAcorde(grafo, transicion.destino)
                   << '\n';
     }
+}
+
+int ejecutarResumen(
+    const chordgraph::Grafo& grafo,
+    double tiempoConstruccionMs
+) {
+    std::size_t numeroSecciones = 0;
+    for (const chordgraph::Cancion& cancion : grafo.obtenerCanciones()) {
+        numeroSecciones += cancion.secciones.size();
+    }
+
+    std::size_t numeroAristas = 0;
+    std::size_t apariciones = 0;
+    for (const chordgraph::Vertice& vertice : grafo.obtenerVertices()) {
+        numeroAristas += vertice.salientes.size();
+        for (const chordgraph::Arista& arista : vertice.salientes) {
+            apariciones += arista.frecuencia;
+        }
+    }
+
+    std::cout << "Canciones: " << grafo.obtenerCanciones().size() << '\\n'
+              << "Secciones: " << numeroSecciones << '\\n'
+              << "Acordes distintos: " << grafo.obtenerVertices().size() << '\\n'
+              << "Transiciones dirigidas distintas: " << numeroAristas << '\\n'
+              << "Apariciones de transiciones: " << apariciones << '\\n'
+              << "Tiempo de construcción del grafo (ms): "
+              << std::fixed << std::setprecision(3)
+              << tiempoConstruccionMs << '\\n';
+    return 0;
 }
 
 int ejecutarSucesores(const chordgraph::Grafo& grafo, const char* nombre) {
@@ -255,9 +286,19 @@ int main(int argc, char* argv[]) {
     }
 
     try {
+        const auto inicioConstruccion = std::chrono::steady_clock::now();
         const chordgraph::Grafo grafo(canciones);
+        const auto finConstruccion = std::chrono::steady_clock::now();
+        const double tiempoConstruccionMs =
+            std::chrono::duration<double, std::milli>(
+                finConstruccion - inicioConstruccion
+            ).count();
+
         const std::string_view comando(argv[2]);
 
+        if (comando == "resumen" && argc == 3) {
+            return ejecutarResumen(grafo, tiempoConstruccionMs);
+        }
         if (comando == "sucesores" && argc == 4) {
             return ejecutarSucesores(grafo, argv[3]);
         }
