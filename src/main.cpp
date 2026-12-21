@@ -4,10 +4,12 @@
 #include "chordgraph/grafo.hpp"
 
 #include <charconv>
+#include <exception>
 #include <iomanip>
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <system_error>
 #include <vector>
 
 namespace {
