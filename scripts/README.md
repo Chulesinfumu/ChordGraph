@@ -18,7 +18,7 @@ python3 scripts/ejecutar_consulta.py \
 
 Los argumentos posteriores a la consulta son los mismos que acepta `build/chordgraph`. Se puede omitir `--salida` para crear un nombre basado en la fecha y hora UTC.
 
-El registro JSON permite repetir la ejecución: guarda el TSV, el comando, los argumentos, el código de salida y la salida del programa. Los cálculos de grafos siguen realizándose exclusivamente en C++.
+El registro JSON permite repetir la ejecución: guarda la ruta y la huella SHA-256 del TSV, el comando, los argumentos, el código de salida y la salida del programa. Los cálculos de grafos siguen realizándose exclusivamente en C++.
 
 ## Distribución de metadatos
 
