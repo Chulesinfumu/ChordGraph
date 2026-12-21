@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="$ROOT_DIR/build/tests"
-CXX=g++
-CXXFLAGS="-std=c++17 -Wall -Wextra -Wpedantic -O2"
+CXX="${CXX:-g++}"
+CXXFLAGS="${CXXFLAGS:--std=c++17 -Wall -Wextra -Wpedantic -O2}"
 
 mkdir -p "$BUILD_DIR"
 
