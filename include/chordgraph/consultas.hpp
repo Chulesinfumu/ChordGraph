@@ -49,6 +49,10 @@ struct ResultadoComparacionCanciones {
     double jaccard;
 };
 
+// Compara conjuntos de transiciones dirigidas distintas, sin unir secciones.
+// Las repeticiones dentro de una canción cuentan una sola vez.
+// Jaccard vale 1.0 si ambas canciones no tienen transiciones.
+// La medida no conserva el orden de progresiones completas.
 std::optional<ResultadoComparacionCanciones> compararCanciones(
     const Grafo& grafo,
     IdCancion primera,
