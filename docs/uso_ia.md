@@ -1,55 +1,21 @@
-# Registro de uso de herramientas de IA
+# Uso de herramientas de inteligencia artificial
 
-La memoria de la actividad incluirá una descripción fiel del uso de herramientas de IA, conforme al enunciado y a las indicaciones del profesorado.
+Durante el desarrollo de ChordGraph se ha utilizado ChatGPT como herramienta de apoyo, tal y como permite el enunciado de la actividad. La asistencia se ha empleado para resolver dudas, proponer y revisar código, preparar pruebas, depurar errores y organizar la documentación.
 
-## Usos previstos
+## Uso por parte de Manuel
 
-La IA podrá utilizarse como apoyo especialmente en tareas auxiliares:
-- entender la estructura y el formato de los datasets;
-- preparar o adaptar conversiones pequeñas de datos;
-- identificar campos y metadatos;
-- generar borradores de scripts de filtrado o visualización;
-- explicar errores y ayudar a interpretar resultados.
+ChatGPT se utilizó como apoyo para crear la estructura inicial del repositorio y desarrollar propuestas de código para la estructura del grafo, el cargador TSV, BFS y la comparación de canciones mediante Jaccard. También se utilizó para integrar las funcionalidades en el ejecutable principal, preparar pruebas unitarias y de integración, y detectar y corregir errores.
 
-El núcleo académico de la práctica —estructura del grafo, representación, consultas, BFS, Dijkstra y demás algoritmos en C++— debe ser comprendido por quien lo implemente. La asistencia de IA no sustituye la comprensión, las decisiones de diseño ni las pruebas.
+Además, ayudó a preparar el lanzador de consultas en JSON, el resumen del grafo, el recuento de metadatos y borradores de documentación. Las explicaciones de los algoritmos se contrastaron con el material docente del Tema 4 y con la implementación C++.
 
-## Qué registrar
+## Uso por parte de Noemí
 
-Para cada uso relevante:
-- fecha;
-- herramienta utilizada;
-- tarea para la que se utilizó;
-- tipo de ayuda recibida;
-- partes del resultado que se conservaron o modificaron;
-- comprobaciones realizadas para validar el resultado.
+ChatGPT se utilizó como apoyo para resolver dudas de programación y Git y para obtener propuestas de código para la consulta de sucesores, la búsqueda de progresiones y Dijkstra. También se empleó para preparar y revisar los scripts auxiliares de conversión y visualización, plantear casos de prueba y ayudar a interpretar los resultados experimentales.
 
-## Plantilla de registro
+La muestra, las conversiones y las consultas se ejecutaron en el equipo local. La conversión se comprobó con registros del CSV original y se repitió la generación para verificar su reproducibilidad.
 
-| Fecha | Herramienta | Tarea | Ayuda recibida | Uso final y verificación |
-|---|---|---|---|---|
-| 2026-12-21 | ChatGPT | Integración de la aplicación C++ | Borrador de interfaz CLI, prueba de integración y actualización de instrucciones | Se incorporó `src/main.cpp`, que conecta el cargador y las cuatro funcionalidades; se añadió una prueba CLI con el TSV sintético y se actualizó la documentación. La ejecución local de la compilación y de la suite queda pendiente de comprobar en el equipo del proyecto. |
-| 2026-12-21 | ChatGPT | Utilidades y verificación de experimentos | Lanzador JSON, resumen del grafo, recuento de metadatos y pruebas de integración | Se añadieron `scripts/ejecutar_consulta.py`, el comando `resumen` y recuentos en `scripts/visualizar_muestra.py`. Los registros guardan SHA-256 del TSV. GitHub Actions ejecutó `make test` con éxito sobre el TSV sintético, incluyendo la prueba del resumen de metadatos; queda validar con la muestra real. |
-| 2026-12-21 | ChatGPT | Borrador técnico de la memoria | Redacción inicial de los apartados basados en la documentación y el código del repositorio | Se incorporó `docs/memoria/borrador.md`. Es un borrador de trabajo: los datos reales, los resultados experimentales y las conclusiones están marcados como pendientes y los integrantes deben revisarlo y adaptarlo a las indicaciones del profesor. |
+## Comprobación y responsabilidad de los integrantes
 
-## Criterios
+Las propuestas de código se revisaron teniendo en cuenta el contrato de datos, la implementación y los apuntes de la asignatura. Los algoritmos se probaron con ejemplos sintéticos cuyos resultados podían calcularse de antemano. La suite completa se ejecutó mediante `make test`, tanto en el equipo de trabajo como en GitHub Actions.
 
-- No atribuir a los integrantes código o decisiones generadas por una herramienta sin indicarlo.
-- No presentar una propuesta de IA como una decisión validada sin revisarla.
-- Comprobar las conversiones de datos con muestras concretas y recuentos.
-- Probar los algoritmos C++ con casos pequeños cuyo resultado se conozca.
-- Mantener un registro suficiente para redactar la declaración de uso de IA en la memoria.
-
-
-## Trabajo y validación de Noemí
-
-Se ha utilizado ChatGPT como apoyo para obtener propuestas
-de código de sucesores, progresiones y Dijkstra, preparar
-los datos, desarrollar pruebas y revisar la documentación.
-
-Se ha comprobado el funcionamiento mediante pruebas
-unitarias, la revisión de registros del corpus original
-y la ejecución del programa completo.
-
-También se ha utilizado como apoyo para organizar los
-experimentos, realizar las gráficas e interpretar los
-resultados obtenidos en el equipo local.
+Los resultados numéricos de los experimentos proceden de las ejecuciones del programa sobre la muestra seleccionada, no de respuestas generadas por la IA. Los integrantes son responsables de revisar, comprender y poder explicar el código y las decisiones incorporadas al proyecto.

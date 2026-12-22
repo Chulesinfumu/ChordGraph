@@ -1,107 +1,124 @@
-# Experimentos
+# Experimentos y resultados
 
-Los experimentos servirán para mostrar qué aportan el grafo y los algoritmos. Los cálculos de grafos se ejecutan en C++; el script Python de ejecución solo lanza el programa y registra sus resultados.
+Los experimentos se realizaron sobre la muestra de 3.000 canciones de Chordonomicon, salvo en las comparaciones por género y década, donde se construyó un grafo independiente para cada subconjunto. Las consultas se ejecutan en C++; el script Python de registro únicamente lanza el programa y guarda sus parámetros y su salida en JSON.
 
-## Preparación común
+## Tamaño del grafo
 
-1. Compilar y comprobar la suite con `make test`.
-2. Ejecutar `build/chordgraph <datos.tsv> resumen` y guardar el resultado. Se registran el número de canciones, secciones, acordes distintos, transiciones dirigidas distintas, apariciones de transiciones y tiempo de construcción del grafo.
-3. Registrar la ruta o versión del TSV utilizado. La muestra debe ser la misma en todas las consultas comparables.
+| Medida | Resultado |
+|---|---:|
+| Canciones | 3.000 |
+| Secciones | 12.625 |
+| Vértices (acordes distintos) | 643 |
+| Aristas dirigidas distintas | 5.903 |
+| Apariciones de transiciones | 217.189 |
+| Tiempo de construcción medido | 28,855 ms |
 
-Para guardar cualquier ejecución en JSON:
+Todas las secciones de la muestra contienen al menos un acorde. Por tanto, el número de transiciones es la suma de las longitudes de las secciones menos una por sección: 229.814 − 12.625 = 217.189. El grafo contiene 5.903 de las 643² parejas dirigidas posibles, aproximadamente un 1,43 %. El tiempo corresponde a una ejecución en el equipo utilizado y no debe interpretarse como una medida de rendimiento general.
 
-```bash
-python3 scripts/ejecutar_consulta.py \
-    --salida results/ejecuciones/nombre.json \
-    data/processed/muestra.tsv <consulta> <argumentos>
-```
+## Sucesores frecuentes
 
-El JSON conserva el comando, sus argumentos, la fecha UTC, la ruta y la huella SHA-256 del TSV, el código de salida y la salida completa del programa.
+Se consultaron los sucesores de C, G, E y Bmin. Se muestran los cinco primeros destinos de cada consulta; la frecuencia cuenta apariciones y la cobertura cuenta canciones distintas.
 
-## Comparaciones previstas
+| Origen | Destino | Frecuencia | Cobertura |
+|---|---|---:|---:|
+| C | G | 7.654 | 827 |
+| C | D | 3.593 | 485 |
+| C | F | 3.289 | 454 |
+| C | Amin | 2.163 | 355 |
+| C | Emin | 1.827 | 280 |
+| G | D | 6.278 | 698 |
+| G | C | 6.201 | 765 |
+| G | Amin | 2.960 | 414 |
+| G | F | 2.496 | 390 |
+| G | A | 2.441 | 353 |
+| E | A | 2.644 | 350 |
+| E | B | 1.323 | 172 |
+| E | D | 1.080 | 174 |
+| E | Fsmin | 844 | 136 |
+| E | Amin | 765 | 126 |
+| Bmin | G | 1.277 | 192 |
+| Bmin | A | 1.217 | 192 |
+| Bmin | D | 752 | 147 |
+| Bmin | Emin | 639 | 121 |
+| Bmin | C | 509 | 99 |
 
-### 1. BFS y Dijkstra
+Para C, la transición C → G destaca con 7.654 apariciones en 827 canciones. En G se observa que G → D tiene más apariciones que G → C, pero G → C aparece en más canciones. La frecuencia y la cobertura aportan, por tanto, información distinta.
 
-Seleccionar varios pares de acordes presentes en el grafo y alcanzables desde el mismo origen. Para cada pareja, ejecutar ambos algoritmos y comparar:
+## Comparación de BFS y Dijkstra
 
-- secuencia de acordes del camino;
-- número de transiciones;
-- coste probabilístico calculado por Dijkstra.
+Se consultaron las mismas parejas de acordes con ambos algoritmos.
 
-BFS minimiza el número de aristas; Dijkstra minimiza la suma de `-log(P(destino | origen))`. No se espera que produzcan siempre el mismo camino. Se anotarán los pares consultados para poder repetirlos.
-
-### 2. Sucesores frecuentes
-
-Elegir varios acordes de origen presentes en el grafo y guardar la lista de sucesores, su frecuencia y su cobertura. Se priorizarán acordes con suficientes apariciones salientes y se evitará interpretar como tendencia una transición basada en muy pocos registros.
-
-### 3. Progresiones reales
-
-Probar progresiones cortas y comprensibles, incluyendo alguna secuencia observada en el propio corpus. Registrar las apariciones, las canciones distintas, las secciones y las posiciones. La búsqueda se hace sobre las secciones originales, no sobre caminos reconstruidos del grafo agregado.
-
-### 4. Comparación de canciones
-
-Elegir pares de canciones con metadatos conocidos para poder interpretar el resultado. Comparar, cuando el tamaño de la muestra lo permita, pares del mismo género y de géneros distintos. Guardar las transiciones comunes, las exclusivas y el valor Jaccard. La medida compara conjuntos de transiciones dirigidas y no conserva el orden global de las progresiones.
-
-### 5. Género y década
-
-Aplicar filtros sobre `main_genre` y `decade` solo cuando ambos campos estén disponibles en los registros analizados. Toda tabla o figura debe indicar el número de canciones de cada grupo. No se combinarán automáticamente géneros ni se estimarán décadas ausentes. Se excluirán de cada análisis únicamente los registros cuyo metadato necesario falte.
-
-## Resultados
-
-Hemos realizado los experimentos sobre una muestra de 3000
-canciones, seleccionada utilizando la semilla 42.
-
-- Secciones: 12625.
-- Acordes distintos: 643.
-- Transiciones dirigidas distintas: 5903.
-- Apariciones de transiciones: 217189.
-- Tiempo de construcción del grafo: 28,855 ms.
-
-### BFS y Dijkstra
-
-| Origen | Destino | BFS | Dijkstra | Coste Dijkstra |
+| Origen | Destino | Camino BFS | Camino Dijkstra | Coste Dijkstra |
 |---|---|---|---|---:|
-| C | F | C-F | C-F | 2,000633 |
-| C | Bmin | C-Bmin | C-G-Bmin | 4,488618 |
-| E | D | E-D | E-D | 2,288974 |
-| Bmin | G | Bmin-G | Bmin-G | 1,570800 |
+| C | F | C → F | C → F | 2,000633 |
+| C | Bmin | C → Bmin | C → G → Bmin | 4,488618 |
+| E | D | E → D | E → D | 2,288974 |
+| Bmin | G | Bmin → G | Bmin → G | 1,570800 |
 
-El caso de C a Bmin nos permite comprobar que el camino con
-menos transiciones no siempre es el de menor coste.
+El caso C–Bmin muestra la diferencia entre criterios: BFS elige la transición directa porque contiene menos aristas, mientras que Dijkstra elige el camino a través de G porque tiene menor coste probabilístico. Un camino del grafo agregado no implica que toda la secuencia aparezca completa en una canción.
 
-### Progresiones
+## Búsqueda de progresiones
 
 | Progresión | Apariciones | Canciones distintas |
 |---|---:|---:|
-| E A E A | 501 | 92 |
-| Bmin Fsmin Bmin Fsmin | 34 | 6 |
+| E, A, E, A | 501 | 92 |
+| Bmin, Fsmin, Bmin, Fsmin | 34 | 6 |
 
-### Comparación de canciones
+El número de apariciones puede superar el de canciones distintas porque una progresión puede repetirse varias veces en una misma canción. La búsqueda comprueba coincidencias consecutivas dentro de cada sección y no atraviesa sus límites.
 
-Hemos comparado las canciones 503 y 1548. Como no tienen
-ninguna transición dirigida en común, el índice de Jaccard
-obtenido es 0.
+## Comparación de canciones mediante Jaccard
 
-### Comparación por género y década
+Se compararon las canciones 503 y 1548. La primera contiene 7 transiciones dirigidas distintas y la segunda 30; no comparten ninguna. Por tanto:
 
-| Grupo | Canciones | Vértices | Aristas |
-|---|---:|---:|---:|
-| Pop | 354 | 226 | 1466 |
-| Rock | 270 | 238 | 1370 |
-| 2000 | 430 | 233 | 1645 |
-| 2010 | 818 | 316 | 2328 |
+`J(503,1548) = 0 / (7 + 30) = 0`.
 
-En los cuatro grupos, G es el sucesor más frecuente de C.
-Para comparar los grupos hemos utilizado frecuencias
-relativas, ya que no todos tienen el mismo número de canciones.
+El resultado no significa que las canciones no compartan acordes, sino que no comparten pares consecutivos dirigidos.
 
-Los resultados completos se guardan localmente en
-results/ejecuciones/ y se analizan en la memoria.
+## Comparación por género y década
 
-## Limitaciones
+Se construyeron grafos independientes para los grupos pop, rock y las décadas 2000 y 2010.
 
-- El corpus no proporciona títulos ni nombres reales de artistas en los campos utilizados; las canciones se identificarán mediante su ID.
-- La ausencia de género o década limita los análisis por esos metadatos.
-- El grafo agrega transiciones de distintas canciones y secciones. Un camino de BFS o Dijkstra no demuestra que la secuencia completa exista en una canción real.
-- Jaccard compara conjuntos de transiciones distintas y no representa el orden completo ni la repetición de cada transición.
-- Los resultados describen la muestra seleccionada y no deben presentarse como una distribución representativa de toda la música.
+| Grupo | Canciones | Secciones | Vértices | Aristas | Apariciones |
+|---|---:|---:|---:|---:|---:|
+| Pop | 354 | 1.660 | 226 | 1.466 | 26.348 |
+| Rock | 270 | 1.169 | 238 | 1.370 | 21.168 |
+| 2000 | 430 | 1.451 | 233 | 1.645 | 28.522 |
+| 2010 | 818 | 3.939 | 316 | 2.328 | 60.883 |
+
+Para comparar los sucesores de C se calculó la frecuencia de cada transición como porcentaje del total de transiciones salientes de C en cada grupo.
+
+| Destino desde C | Pop | Rock | 2000 | 2010 |
+|---|---:|---:|---:|---:|
+| G | 27,07 % | 32,28 % | 34,78 % | 32,21 % |
+| F | 12,54 % | 17,85 % | 13,47 % | 14,50 % |
+| D | 13,60 % | 13,15 % | 13,11 % | 12,53 % |
+| Amin | 12,93 % | 5,63 % | 7,64 % | 9,65 % |
+| Emin | 7,34 % | 7,30 % | 6,98 % | 7,47 % |
+
+G es el sucesor más frecuente de C en los cuatro grupos. La transición C → F tiene mayor peso relativo en rock que en pop (17,85 % frente a 12,54 %), mientras que C → Amin tiene mayor peso relativo en pop (12,93 % frente a 5,63 %).
+
+En las décadas 2000 y 2010, C → G aparece 1.061 y 2.146 veces, respectivamente. Sin embargo, al normalizar por el total de transiciones salientes de C, su porcentaje baja del 34,78 % al 32,21 %. Esta comparación muestra la importancia de tener en cuenta el tamaño de los grupos.
+
+Los resultados describen esta muestra concreta. La cobertura incompleta de metadatos, las diferencias de tamaño y las repeticiones dentro de las canciones limitan las generalizaciones a otros corpus o a toda la música.
+
+## Repetición de las consultas
+
+Para regenerar la muestra y repetir los experimentos:
+
+1. Descarga el CSV original de Chordonomicon y comprueba su SHA-256 con el valor indicado en [fuentes_datos.md](fuentes_datos.md).
+2. Genera el TSV con `scripts/preparar_muestra.py`, utilizando 3.000 canciones y la semilla 42.
+3. Compila el programa con `make`.
+4. Ejecuta las consultas indicadas en [primeros_pasos.md](primeros_pasos.md). Los argumentos de cada experimento son:
+
+| Consulta | Argumentos |
+|---|---|
+| Resumen | `resumen` |
+| Sucesores | `sucesores C`, y repetir con G, E y Bmin |
+| BFS | `bfs C F`, `bfs C Bmin`, `bfs E D`, `bfs Bmin G` |
+| Dijkstra | `dijkstra C F`, `dijkstra C Bmin`, `dijkstra E D`, `dijkstra Bmin G` |
+| Progresiones | `progresion E A E A` y `progresion Bmin Fsmin Bmin Fsmin` |
+| Jaccard | `comparar 503 1548` |
+
+Para los subconjuntos, se filtra el TSV por `main_genre` o `decade`, conservando la cabecera y todas las secciones de las canciones seleccionadas. En cada grupo se ejecutan `resumen` y `sucesores C`. Los porcentajes se calculan dividiendo la frecuencia de cada sucesor por la suma de las frecuencias de todas las aristas salientes de C, no solo por la suma de los cinco destinos mostrados.
+
+El script `scripts/ejecutar_consulta.py` puede guardar cada ejecución en JSON. Incluye la fecha, los argumentos, el código de salida, la salida del programa y la huella SHA-256 del TSV empleado. Los tiempos de ejecución y las fechas pueden variar entre equipos y ejecuciones.

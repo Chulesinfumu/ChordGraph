@@ -1,9 +1,9 @@
-# Organización del programa
+# Arquitectura del programa
 
-ChordGraph se divide en dos partes sencillas:
+ChordGraph se organiza en dos partes:
 
-1. **Preparación de datos:** descargar Chordonomicon, seleccionar una muestra y convertir las canciones al TSV acordado. Esta parte se realiza con un pequeño script Python.
-2. **Programa C++:** leer el TSV, conservar las canciones y sus secciones, construir el grafo y ejecutar las consultas y algoritmos de la práctica.
+1. **Preparación de datos:** selección de una muestra de Chordonomicon y conversión de sus canciones a un fichero TSV.
+2. **Aplicación C++:** lectura y validación del TSV, construcción del grafo y ejecución de las consultas y algoritmos.
 
 ## Flujo de datos
 
@@ -14,18 +14,14 @@ ChordGraph se divide en dos partes sencillas:
 - `grafo/`: vértices, listas de adyacencia, frecuencias, cobertura y acceso a las canciones.
 - `algoritmos/`: BFS y Dijkstra.
 - `consultas/`: sucesores, búsqueda de progresiones y comparación de canciones.
-- `main.cpp`: interfaz de línea de comandos que conecta el cargador, el grafo y las cuatro funcionalidades. También proporciona un resumen de tamaño del grafo y tiempo de construcción.
+- `main.cpp`: interfaz de línea de comandos que conecta el cargador, el grafo y las operaciones disponibles.
 
-Python no implementa una segunda versión del grafo ni de sus algoritmos. Solo se utiliza para preparar los datos o facilitar la presentación de resultados. El script `scripts/ejecutar_consulta.py` lanza el ejecutable C++ y registra cada ejecución en JSON.
+## Herramientas auxiliares
 
-Las estructuras, el formato de entrada y las funciones públicas están definidos en [contrato_datos.md](contrato_datos.md).
+Python se utiliza para preparar el TSV, generar las gráficas y facilitar la repetición de consultas. El script `scripts/ejecutar_consulta.py` ejecuta el programa C++ y registra en JSON los parámetros y resultados; no implementa de nuevo los algoritmos de grafos.
 
-## Ejecución y pruebas
+La estructura de datos y las interfaces públicas están definidas en el [contrato de datos](contrato_datos.md). Los comandos de compilación y ejecución se describen en [primeros pasos](primeros_pasos.md).
 
-El programa se compila con `make` y se ejecuta indicando el TSV y la consulta. Los comandos disponibles y sus argumentos están documentados en [primeros_pasos.md](primeros_pasos.md).
+## Verificación
 
-Las pruebas unitarias y de extremo a extremo se lanzan con `make test`. La suite se ejecuta automáticamente mediante GitHub Actions. La ejecución sobre el ejemplo sintético ha finalizado correctamente; queda la comprobación con el TSV real cuando esté disponible.
-
-## Estado
-
-Los módulos C++ de construcción, carga, algoritmos y consultas están incorporados. La interfaz CLI, el lanzador de experimentos en JSON, el resumen del grafo y el borrador técnico de la memoria también están preparados. Los experimentos reales y las conclusiones dependen de la muestra definitiva de Chordonomicon.
+Las pruebas unitarias y de integración se ejecutan con `make test`. La misma suite se lanza automáticamente mediante GitHub Actions. Los casos de prueba utilizan un TSV sintético incluido en `tests/fixtures/`, de modo que se pueden ejecutar sin descargar el corpus.

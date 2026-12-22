@@ -1,29 +1,23 @@
 # Reparto del trabajo
 
-La parte principal de la práctica es el grafo y sus algoritmos en C++. La preparación del dataset será una tarea auxiliar: utilizaremos Python solo para descargar, seleccionar y convertir los datos que necesitamos.
+El proyecto se ha desarrollado repartiendo la implementación de los módulos y compartiendo el diseño del problema, la integración y el análisis de los resultados.
 
 ## Manuel
 
-- **#1:** estructura del grafo y cargador TSV en C++.
-- **#2:** BFS.
-- **#8:** comparación de canciones mediante Jaccard.
-- **#9:** apoyo a la ejecución y presentación de resultados.
-- **#13:** inspección básica de los metadatos del corpus.
+- Diseño e implementación de la estructura central del grafo y del cargador TSV en C++.
+- Implementación de BFS para buscar caminos con el menor número de transiciones.
+- Implementación de la comparación de canciones mediante el índice de Jaccard.
+- Integración de los módulos en el programa principal y preparación de pruebas de integración.
+- Desarrollo de utilidades para resumir el grafo y registrar las consultas en JSON.
 
 ## Noemí
 
-- **#4:** selección de la muestra y conversión de Chordonomicon al TSV acordado.
-- **#5:** consulta de sucesores frecuentes en C++.
-- **#6:** búsqueda de progresiones reales en C++.
-- **#7:** Dijkstra en C++.
+- Selección de la muestra de Chordonomicon y conversión de los datos al formato TSV.
+- Implementación de la consulta de sucesores frecuentes.
+- Implementación de la búsqueda de progresiones reales en las secuencias originales.
+- Implementación de Dijkstra con el coste probabilístico definido para las transiciones.
+- Preparación de las gráficas de distribución y ejecución de las consultas experimentales sobre la muestra.
 
-## Trabajo compartido
+## Trabajo conjunto
 
-- **#3:** contrato de datos y API, ya acordado.
-- **#10:** integración de los módulos.
-- **#11:** experimentos y análisis de resultados.
-- **#12:** memoria y documentación final.
-
-Cada uno implementa, prueba y documenta sus propios módulos. Para integrarlos bastará con respetar las interfaces acordadas y comprobar que el programa funciona en conjunto; no hace falta establecer revisiones cruzadas permanentes.
-
-La preparación de datos se dará por terminada cuando tengamos una muestra correcta y suficiente para ejecutar las funcionalidades de la práctica. No se construirá un sistema de procesamiento más amplio de lo necesario.
+Ambos integrantes han participado en la elección del corpus, el diseño del modelo y las consultas, la integración, la interpretación de los experimentos y la elaboración de la memoria. Cada integrante ha probado y documentado sus módulos; las pruebas de integración permiten comprobar el funcionamiento conjunto de la aplicación.
