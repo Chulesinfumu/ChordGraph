@@ -90,4 +90,20 @@ La suite incluye pruebas del grafo y cargador, BFS, las consultas y Dijkstra de 
 
 ## Datos
 
-El corpus elegido es Chordonomicon. Se preparará una muestra en TSV siguiendo [el contrato de datos](contrato_datos.md). El fichero original y la muestra de trabajo no se incorporan al repositorio; el ejemplo sintético sí está disponible en `tests/fixtures/contrato_minimo.tsv`.
+El corpus elegido es Chordonomicon. Para reproducir los experimentos completos, descarga el CSV original desde [Hugging Face](https://huggingface.co/datasets/ailsntua/Chordonomicon) y guárdalo localmente como `data/raw/chordonomicon_v2.csv`. Comprueba que corresponde a la versión identificada en `docs/fuentes_datos.md` y genera la muestra mediante:
+
+```bash
+python3 scripts/preparar_muestra.py data/raw/chordonomicon_v2.csv data/processed/muestra.tsv --cantidad 3000 --semilla 42
+```
+
+El fichero resultante se escribe en `data/processed/muestra.tsv`. Para reproducir los resultados, utiliza esa ruta en los comandos de consulta. El fichero original y la muestra de trabajo no se incorporan al repositorio; el ejemplo sintético sí está disponible en `tests/fixtures/contrato_minimo.tsv`.
+
+## Distribuciones de género y década
+
+Con la muestra generada en la ruta indicada, ejecuta:
+
+```bash
+python3 scripts/visualizar_muestra.py
+```
+
+El script muestra los recuentos por género y década y, si Matplotlib está instalado, genera las gráficas PDF en `results/figures/`.
