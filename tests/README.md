@@ -1,20 +1,19 @@
 # Pruebas
 
-La suite se ejecuta desde la raíz del repositorio con:
+Desde la raíz del repositorio, ejecutar:
 
 ```bash
 make test
 ```
 
-Incluye:
+La suite compila y ejecuta:
 
-- construcción del grafo y estadísticas de sus aristas;
-- validación del cargador TSV;
-- BFS y comparación Jaccard;
-- sucesores, progresiones reales y Dijkstra;
-- pruebas Python del script de preparación de la muestra;
-- prueba de extremo a extremo de los cinco comandos de la aplicación con `tests/fixtures/contrato_minimo.tsv`.
+- pruebas de construcción del grafo, frecuencias y coberturas;
+- pruebas del cargador TSV, tanto con entradas válidas como con entradas incorrectas;
+- pruebas de BFS, incluidos caminos mínimos, destinos inalcanzables e identificadores inválidos;
+- pruebas de comparación Jaccard y sus casos particulares;
+- pruebas de sucesores, progresiones reales y Dijkstra;
+- pruebas Python del script de preparación de la muestra y comprobaciones sintácticas de los scripts auxiliares;
+- pruebas de integración de los comandos de la aplicación: resumen, sucesores, BFS, Dijkstra, progresiones y comparación.
 
-Las pruebas C++ utilizan grafos y canciones pequeños, con resultados que se pueden calcular manualmente. La prueba de integración comprueba que el programa carga el TSV y ejecuta cada funcionalidad desde la línea de comandos.
-
-La muestra real de Chordonomicon se utilizará en una comprobación adicional cuando esté disponible. No se incluye en el repositorio.
+Las pruebas utilizan canciones y grafos sintéticos con resultados esperados conocidos. El fichero de prueba se encuentra en `tests/fixtures/contrato_minimo.tsv`, por lo que la suite puede ejecutarse sin descargar el corpus.

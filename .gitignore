@@ -1,4 +1,4 @@
-# C++
+# C++ compilación
 build/
 bin/
 *.o
@@ -14,18 +14,14 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Datos descargados o procesados: no subir datasets completos
+# Datos descargados y procesados (no se versionan)
 data/raw/*
-data/processed/*
 !data/raw/.gitkeep
+data/processed/*
 !data/processed/.gitkeep
-data/samples/*
-!data/samples/.gitkeep
 
-# Resultados generados
-results/*
-!results/figures/.gitkeep
-!results/tables/.gitkeep
+# Resultados y registros generados
+results/
 
 # Entornos y editores
 .vscode/

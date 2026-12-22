@@ -2,9 +2,9 @@
 
 **Versión:** 1.1  
 **Estándar:** C++17  
-**Estado:** contrato acordado para comenzar la implementación paralela de los algoritmos.
+**Estado:** especificación del formato de entrada, del modelo de grafo y de la API C++ utilizada por la implementación.
 
-Este es el documento técnico de referencia para Manuel, Noemí y sus herramientas de desarrollo. La presentación del Tema 4 facilitada por el profesor del grupo es la referencia académica prioritaria para la representación y los algoritmos de grafos. El PDF de otro grupo solo se utilizará como apoyo si no contradice esa presentación. El cargador, el grafo y los algoritmos deben respetar estas reglas. Si una implementación descubre un caso del corpus incompatible con ellas, debe documentarlo y acordar el cambio antes de introducir una interpretación distinta.
+Este documento describe el formato de entrada, el modelo de grafo y las interfaces C++ del proyecto. La representación y los algoritmos siguen como referencia académica el material docente del Tema 4. Si se detecta un caso del corpus incompatible con estas reglas, debe documentarse y resolverse antes de cambiar la interpretación de los datos.
 
 ## 1. Fuente de datos y alcance
 
@@ -209,7 +209,7 @@ Las aristas salientes se almacenarán ordenadas por etiqueta de acorde destino, 
 
 ## 8. API de consultas y algoritmos
 
-Las operaciones se implementarán como funciones C++ que reciben `const Grafo&`. Los tipos de resultado y las firmas siguientes son el contrato para los issues de algoritmos y consultas.
+Las operaciones se implementarán como funciones C++ que reciben `const Grafo&`. Los tipos de resultado y las firmas siguientes definen la interfaz pública de las operaciones del proyecto.
 
 ### 8.1. P1 — Sucesores frecuentes
 
@@ -412,7 +412,7 @@ La API se reflejará en las cabeceras públicas de `include/chordgraph/`:
 - `consultas.hpp`: sucesores, búsqueda de progresiones y comparación de canciones.
 - `algoritmos.hpp`: BFS y Dijkstra.
 
-Manuel mantiene la estructura central y el cargador (#1). Noemí implementa las operaciones que tiene asignadas utilizando estas interfaces y pruebas sintéticas. La existencia de este contrato permite desarrollar los módulos en paralelo; no exige revisión cruzada de cada cambio.
+Las cabeceras públicas fijan las interfaces compartidas entre los módulos. La implementación se organiza en los archivos correspondientes de `src/`, mientras que las pruebas unitarias se encuentran en `tests/`.
 
 
 ## 12. Correspondencia con los algoritmos del Tema 4
@@ -441,6 +441,6 @@ La consulta de sucesores, la búsqueda de progresiones reales y la comparación 
 
 
 
-### 12.5. Prioridad de las fuentes docentes
+### 12.5. Referencia docente
 
-En caso de discrepancia entre explicaciones o notaciones, prevalecerá el PowerPoint del profesor del grupo. Para este contrato, las referencias utilizadas son: TAD y operaciones elementales (diapositivas 17–18), listas de adyacencia (23–25), BFS y marcas/padres (33–37) y Dijkstra (53–61). El PDF del otro grupo es material complementario, no una especificación con prioridad.
+En caso de discrepancia entre explicaciones o notaciones, prevalece el material docente del Tema 4 facilitado por el profesor. Las referencias utilizadas son: TAD y operaciones elementales (diapositivas 17–18), listas de adyacencia (23–25), BFS y marcas/padres (33–37) y Dijkstra (53–61).
