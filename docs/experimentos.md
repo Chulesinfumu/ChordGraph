@@ -48,9 +48,55 @@ Aplicar filtros sobre `main_genre` y `decade` solo cuando ambos campos estén di
 
 ## Resultados
 
-Todavía no se incluyen resultados numéricos de los experimentos reales: requieren el TSV definitivo de la muestra. No se inventarán consultas ni resultados antes de disponer de ese fichero.
+Hemos realizado los experimentos sobre una muestra de 3000
+canciones, seleccionada utilizando la semilla 42.
 
-Se generarán únicamente las tablas o figuras que ayuden a responder las preguntas anteriores y que se vayan a utilizar en la memoria. Los JSON de ejecución serán la fuente reproducible para construirlas.
+- Secciones: 12625.
+- Acordes distintos: 643.
+- Transiciones dirigidas distintas: 5903.
+- Apariciones de transiciones: 217189.
+- Tiempo de construcción del grafo: 28,855 ms.
+
+### BFS y Dijkstra
+
+| Origen | Destino | BFS | Dijkstra | Coste Dijkstra |
+|---|---|---|---|---:|
+| C | F | C-F | C-F | 2,000633 |
+| C | Bmin | C-Bmin | C-G-Bmin | 4,488618 |
+| E | D | E-D | E-D | 2,288974 |
+| Bmin | G | Bmin-G | Bmin-G | 1,570800 |
+
+El caso de C a Bmin nos permite comprobar que el camino con
+menos transiciones no siempre es el de menor coste.
+
+### Progresiones
+
+| Progresión | Apariciones | Canciones distintas |
+|---|---:|---:|
+| E A E A | 501 | 92 |
+| Bmin Fsmin Bmin Fsmin | 34 | 6 |
+
+### Comparación de canciones
+
+Hemos comparado las canciones 503 y 1548. Como no tienen
+ninguna transición dirigida en común, el índice de Jaccard
+obtenido es 0.
+
+### Comparación por género y década
+
+| Grupo | Canciones | Vértices | Aristas |
+|---|---:|---:|---:|
+| Pop | 354 | 226 | 1466 |
+| Rock | 270 | 238 | 1370 |
+| 2000 | 430 | 233 | 1645 |
+| 2010 | 818 | 316 | 2328 |
+
+En los cuatro grupos, G es el sucesor más frecuente de C.
+Para comparar los grupos hemos utilizado frecuencias
+relativas, ya que no todos tienen el mismo número de canciones.
+
+Los resultados completos se guardan localmente en
+results/ejecuciones/ y se analizan en la memoria.
 
 ## Limitaciones
 

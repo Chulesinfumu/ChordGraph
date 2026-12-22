@@ -38,3 +38,18 @@ Para cada uso relevante:
 - Comprobar las conversiones de datos con muestras concretas y recuentos.
 - Probar los algoritmos C++ con casos pequeños cuyo resultado se conozca.
 - Mantener un registro suficiente para redactar la declaración de uso de IA en la memoria.
+
+
+## Trabajo y validación de Noemí
+
+Se ha utilizado ChatGPT como apoyo para obtener propuestas
+de código de sucesores, progresiones y Dijkstra, preparar
+los datos, desarrollar pruebas y revisar la documentación.
+
+Se ha comprobado el funcionamiento mediante pruebas
+unitarias, la revisión de registros del corpus original
+y la ejecución del programa completo.
+
+También se ha utilizado como apoyo para organizar los
+experimentos, realizar las gráficas e interpretar los
+resultados obtenidos en el equipo local.
